@@ -72,8 +72,13 @@ def send_ntfy(status: dict) -> None:
         print("No NTFY_TOPIC set — skipping push notification.")
         return
 
+    tag_map = {
+        "high": "red_circle",
+        "caution": "orange_circle",
+        "normal": "green_circle",
+    }
     report_label = f"Niseko #{status['report_no']}" if status["report_no"] else "Niseko Daily"
-    title = f"{status['emoji']} {report_label} · {status['badge']}"
+    title = f"{report_label} - {status['badge']}"
     body = (
         f"{status['tip']}\n\n"
         "🟢 Easiest powder: Annupuri edges · Silver Dream\n"
@@ -89,7 +94,7 @@ def send_ntfy(status: dict) -> None:
             "Title": title,
             "Priority": status["priority"],
             "Click": WEB_APP_URL,
-            "Tags": "mountain_snow,ski",
+            "Tags": f"{tag_map.get(status['level'], 'mountain_snow')},ski",
         },
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
