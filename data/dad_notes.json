@@ -1,0 +1,21 @@
+{
+  "default_title": "Note from Home",
+  "default_message": "Have an awesome day out there. Stick to the trees, drink plenty of water, and don't let anyone talk you into skipping lunch.",
+  "dated_notes": [
+    {
+      "date": "2026-12-20",
+      "title": "Dad's Daily Drop",
+      "message": "The dog says hello and is currently stealing your spot on the sofa. Have a brilliant run!"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Merry Christmas!",
+      "message": "Hope the snow is deep and the Katsu curry is piping hot. Miss you lots."
+    }
+  ],
+  "random_pool": [
+    "Reminder: konbini egg sandos are elite, but eat some actual vegetables today too.",
+    "No friends on a powder day? Good—stay in the trees where patrol can find you.",
+    "Quick check: gloves dry? Neck warmer packed? Go tear up Annupuri."
+  ]
+}
