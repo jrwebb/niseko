@@ -1,0 +1,35 @@
+name: Daily Niseko Check
+
+on:
+  schedule:
+    # 22:30 UTC = 07:30 JST the following morning
+    - cron: "30 22 * * *"
+  workflow_dispatch: # Lets you trigger a test run manually
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch report & send alert
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WEB_APP_URL: ${{ secrets.WEB_APP_URL }}
+        run: python fetch_and_notify.py
+
+      - name: Commit updated status.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/status.json
+          git diff --cached --quiet || (git commit -m "chore: update daily Niseko status" && git push)
