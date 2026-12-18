@@ -1,21 +1,462 @@
 {
-  "default_title": "Note from Home",
-  "default_message": "Have an awesome day out there. Stick to the trees, drink plenty of water, and don't let anyone talk you into skipping lunch.",
+  "default_title": "Daily Haiku from Home",
+  "default_message": "Deep snow on the peak,\nCheering you on every day,\nDad loves you, Em.",
   "dated_notes": [
     {
-      "date": "2026-12-20",
-      "title": "Dad's Daily Drop",
-      "message": "The dog says hello and is currently stealing your spot on the sofa. Have a brilliant run!"
+      "id": 41,
+      "category": "holiday",
+      "date": "12-25",
+      "title": "Merry Christmas, Em!",
+      "lines": [
+        "White Christmas powder,",
+        "Mum, Dad, and Daisy cheer loud,",
+        "Merry Christmas, Em!"
+      ]
     },
     {
-      "date": "2026-12-25",
-      "title": "Merry Christmas!",
-      "message": "Hope the snow is deep and the Katsu curry is piping hot. Miss you lots."
+      "id": 42,
+      "category": "holiday",
+      "date": "01-01",
+      "title": "Happy New Year, Em!",
+      "lines": [
+        "First tracks of the year,",
+        "Huge adventures wait for you,",
+        "Happy New Year, Em!"
+      ]
     }
   ],
-  "random_pool": [
-    "Reminder: konbini egg sandos are elite, but eat some actual vegetables today too.",
-    "No friends on a powder day? Good—stay in the trees where patrol can find you.",
-    "Quick check: gloves dry? Neck warmer packed? Go tear up Annupuri."
+  "haikus": [
+    {
+      "id": 1,
+      "category": "family",
+      "lines": [
+        "Deep snow on the peak,",
+        "Cheering you on every day,",
+        "Dad loves you, Em."
+      ]
+    },
+    {
+      "id": 2,
+      "category": "safety",
+      "lines": [
+        "Fresh snow on the ridge,",
+        "Read the signs and trust your gut,",
+        "Best lines are safe lines."
+      ]
+    },
+    {
+      "id": 3,
+      "category": "fashion",
+      "lines": [
+        "Steaming winter coats,",
+        "Folded knits and winter chic,",
+        "Clocking out for snow."
+      ]
+    },
+    {
+      "id": 4,
+      "category": "food",
+      "lines": [
+        "Steaming ramen bowl,",
+        "Rich miso after your shift,",
+        "Warmth in every sip."
+      ]
+    },
+    {
+      "id": 5,
+      "category": "family",
+      "lines": [
+        "Check the snow report,",
+        "Carve safe lines and bundle up,",
+        "Mum sends all her love."
+      ]
+    },
+    {
+      "id": 6,
+      "category": "skiing",
+      "lines": [
+        "Split shift in the shop,",
+        "Trading hangers for ski poles,",
+        "Japow on your face."
+      ]
+    },
+    {
+      "id": 7,
+      "category": "cozy",
+      "lines": [
+        "Layers upon layers,",
+        "Heattech underneath your knits,",
+        "Zero degrees out."
+      ]
+    },
+    {
+      "id": 8,
+      "category": "family",
+      "lines": [
+        "Daisy's biggest fan,",
+        "Go own that mountain today,",
+        "Have a blast, Emily."
+      ]
+    },
+    {
+      "id": 9,
+      "category": "safety",
+      "lines": [
+        "Deep powder awaits,",
+        "Stick to tracks and watch the wind,",
+        "Mountain will be there."
+      ]
+    },
+    {
+      "id": 10,
+      "category": "food",
+      "lines": [
+        "Late-night Seicomart,",
+        "Warm nikuman in your hands,",
+        "Snow crunches beneath."
+      ]
+    },
+    {
+      "id": 11,
+      "category": "fashion",
+      "lines": [
+        "Boutique lights aglow,",
+        "Styling guests for mountain nights,",
+        "Dreaming of first chair."
+      ]
+    },
+    {
+      "id": 12,
+      "category": "family",
+      "lines": [
+        "Living your big dream,",
+        "Have the best run on the slopes,",
+        "Love you always, Dad."
+      ]
+    },
+    {
+      "id": 13,
+      "category": "skiing",
+      "lines": [
+        "Goggles on your head,",
+        "Chasing powder before work,",
+        "Yotei watches on."
+      ]
+    },
+    {
+      "id": 14,
+      "category": "cozy",
+      "lines": [
+        "Soaking in the springs,",
+        "Hot onsen beneath the stars,",
+        "Melting winter’s chill."
+      ]
+    },
+    {
+      "id": 15,
+      "category": "family",
+      "lines": [
+        "Fresh tracks in Japan,",
+        "Thrilled you are living your dream,",
+        "So proud of you, Em."
+      ]
+    },
+    {
+      "id": 16,
+      "category": "food",
+      "lines": [
+        "Crispy katsu meal,",
+        "Hot curry to thaw your toes,",
+        "Fuel for powder days."
+      ]
+    },
+    {
+      "id": 17,
+      "category": "safety",
+      "lines": [
+        "Bluebird sky above,",
+        "Check the snowpack, click your boots,",
+        "Have a magic run."
+      ]
+    },
+    {
+      "id": 18,
+      "category": "fashion",
+      "lines": [
+        "Ski boots by the door,",
+        "Cashmere sweaters on the rack,",
+        "Snow falls past the glass."
+      ]
+    },
+    {
+      "id": 19,
+      "category": "family",
+      "lines": [
+        "Stay safe in the trees,",
+        "Drop Mum a text when you're down,",
+        "We all love you heaps."
+      ]
+    },
+    {
+      "id": 20,
+      "category": "skiing",
+      "lines": [
+        "Legs burn from the run,",
+        "Fresh lines down Hirafu's slope,",
+        "Best commute on earth."
+      ]
+    },
+    {
+      "id": 21,
+      "category": "food",
+      "lines": [
+        "Hot soup curry steam,",
+        "Hokkaido veggies and spice,",
+        "Winter comfort food."
+      ]
+    },
+    {
+      "id": 22,
+      "category": "family",
+      "lines": [
+        "Bluebird morning sky,",
+        "Daisy, Mum, and Dad cheer loud,",
+        "Shred it up, Emily."
+      ]
+    },
+    {
+      "id": 23,
+      "category": "cozy",
+      "lines": [
+        "Frost on windowpanes,",
+        "Hojicha tea in your mug,",
+        "Quiet snowy night."
+      ]
+    },
+    {
+      "id": 24,
+      "category": "fashion",
+      "lines": [
+        "Alpaca wool scarves,",
+        "Dressing winter holiday,",
+        "Style in every stitch."
+      ]
+    },
+    {
+      "id": 25,
+      "category": "safety",
+      "lines": [
+        "Heavy overnight,",
+        "Ski with buddies, keep in sight,",
+        "Smart turns win the day."
+      ]
+    },
+    {
+      "id": 26,
+      "category": "family",
+      "lines": [
+        "Bold, bright, and fearless,",
+        "Taking on the winter slopes,",
+        "You amaze us, Em."
+      ]
+    },
+    {
+      "id": 27,
+      "category": "food",
+      "lines": [
+        "Sizzling gyoza plate,",
+        "Chilled beer or warm green tea,",
+        "Après-ski done right."
+      ]
+    },
+    {
+      "id": 28,
+      "category": "skiing",
+      "lines": [
+        "Silent silver birch,",
+        "Floating through waist-deep white snow,",
+        "Pure Niseko gold."
+      ]
+    },
+    {
+      "id": 29,
+      "category": "cozy",
+      "lines": [
+        "Drying gloves on racks,",
+        "Rosy cheeks from mountain wind,",
+        "Snug inside tonight."
+      ]
+    },
+    {
+      "id": 30,
+      "category": "family",
+      "lines": [
+        "Slay the shift today,",
+        "Daisy wants to see your fits,",
+        "You've got this, Emily."
+      ]
+    },
+    {
+      "id": 31,
+      "category": "fashion",
+      "lines": [
+        "Tagging fresh arrivals,",
+        "Après-ski aesthetic queen,",
+        "Chicest on the hill."
+      ]
+    },
+    {
+      "id": 32,
+      "category": "food",
+      "lines": [
+        "Vending machine can,",
+        "Hot corn soup to warm your hands,",
+        "Walk back through the snow."
+      ]
+    },
+    {
+      "id": 33,
+      "category": "safety",
+      "lines": [
+        "Wind-loaded cornices,",
+        "Respect what the bulletin says,",
+        "Enjoy the groomers."
+      ]
+    },
+    {
+      "id": 34,
+      "category": "family",
+      "lines": [
+        "Powder days ahead,",
+        "Mum sends a big high-five too,",
+        "Keep thriving, Emily."
+      ]
+    },
+    {
+      "id": 35,
+      "category": "skiing",
+      "lines": [
+        "Night lights on the piste,",
+        "Snowflakes glowing in the beams,",
+        "Last run of the day."
+      ]
+    },
+    {
+      "id": 36,
+      "category": "cozy",
+      "lines": [
+        "Thick wool socks pulled high,",
+        "Kotatsu warmth on tired legs,",
+        "Rest up for tomorrow."
+      ]
+    },
+    {
+      "id": 37,
+      "category": "food",
+      "lines": [
+        "Fresh Hokkaido milk,",
+        "Creamy soft-serve in the cold,",
+        "Worth the chilly hands."
+      ]
+    },
+    {
+      "id": 38,
+      "category": "fashion",
+      "lines": [
+        "Closing up the till,",
+        "Zipping up your warmest coat,",
+        "Town is hushed in white."
+      ]
+    },
+    {
+      "id": 39,
+      "category": "family",
+      "lines": [
+        "Soak up every run,",
+        "Make the best of every day,",
+        "Dad loves you so much."
+      ]
+    },
+    {
+      "id": 40,
+      "category": "skiing",
+      "lines": [
+        "Morning gondola,",
+        "Watching Yotei pierce the clouds,",
+        "Pinch yourself, you're here."
+      ]
+    },
+    {
+      "id": 43,
+      "category": "skiing",
+      "lines": [
+        "Hanazono trees,",
+        "Floating through untouched white fluff,",
+        "Pure magic, Emily."
+      ]
+    },
+    {
+      "id": 44,
+      "category": "food",
+      "lines": [
+        "Bus down to Kutchan,",
+        "Supermarket snack haul done,",
+        "Feast for days ahead."
+      ]
+    },
+    {
+      "id": 45,
+      "category": "fashion",
+      "lines": [
+        "Hirafu crossroad,",
+        "Neon lights on falling snow,",
+        "Sharpest fit in town."
+      ]
+    },
+    {
+      "id": 46,
+      "category": "skiing",
+      "lines": [
+        "Hanazono lift,",
+        "Heated seats and leather plush,",
+        "Living like a queen."
+      ]
+    },
+    {
+      "id": 47,
+      "category": "food",
+      "lines": [
+        "Kutchan ramen spot,",
+        "Local broth away from crowds,",
+        "Best meal of the week."
+      ]
+    },
+    {
+      "id": 48,
+      "category": "family",
+      "lines": [
+        "Hirafu night lights,",
+        "Dad is beaming with huge pride,",
+        "Enjoy every shift."
+      ]
+    },
+    {
+      "id": 49,
+      "category": "skiing",
+      "lines": [
+        "Strawberry Fields run,",
+        "Hanazono powder stashes,",
+        "Save some turns for us!"
+      ]
+    },
+    {
+      "id": 50,
+      "category": "cozy",
+      "lines": [
+        "Kutchan train tracks gleam,",
+        "Snowbanks piled up ten feet high,",
+        "Winter wonderland."
+      ]
+    }
   ]
 }
