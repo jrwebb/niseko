@@ -155,19 +155,32 @@
           const todayJST = new Intl.DateTimeFormat("en-CA", {
             timeZone: "Asia/Tokyo",
             year: "numeric", month: "2-digit", day: "2-digit"
-          }).format(new Date());
+          }).format(new Date()); // e.g. "2026-12-25"
+          const monthDay = todayJST.slice(5); // e.g. "12-25"
 
-          const match = (n.dated_notes || []).find(x => x.date === todayJST);
+          const titleEl = document.getElementById("noteTitle");
+          const bodyEl = document.getElementById("noteBody");
+          bodyEl.style.whiteSpace = "pre-line";
+          bodyEl.style.fontStyle = "italic";
+
+          const match = (n.dated_notes || []).find(
+            x => x.date === todayJST || x.date === monthDay
+          );
+
           if (match) {
-            document.getElementById("noteTitle").textContent = match.title;
-            document.getElementById("noteBody").textContent = match.message;
-          } else if (n.random_pool && n.random_pool.length) {
-            const idx = Math.abs(todayJST.split("-").reduce((a, b) => a + Number(b), 0)) % n.random_pool.length;
-            document.getElementById("noteTitle").textContent = n.default_title || "Note from Home";
-            document.getElementById("noteBody").textContent = n.random_pool[idx];
+            titleEl.textContent = match.title || "Special Note from Home";
+            bodyEl.textContent = Array.isArray(match.lines)
+              ? match.lines.join("\n")
+              : (match.message || "");
+          } else if (n.haikus && n.haikus.length) {
+            // Deterministic daily rotation based on days since epoch (JST)
+            const dayIndex = Math.floor(new Date(todayJST + "T00:00:00Z").getTime() / 86400000);
+            const h = n.haikus[Math.abs(dayIndex) % n.haikus.length];
+            titleEl.textContent = n.default_title || "Daily Haiku from Home";
+            bodyEl.textContent = Array.isArray(h.lines) ? h.lines.join("\n") : "";
           } else {
-            document.getElementById("noteTitle").textContent = n.default_title || "Note from Home";
-            document.getElementById("noteBody").textContent = n.default_message || "";
+            titleEl.textContent = n.default_title || "Note from Home";
+            bodyEl.textContent = n.default_message || "";
           }
         }
       } catch (e) {}
