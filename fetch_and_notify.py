@@ -19,15 +19,34 @@ def fetch_html(url: str) -> str:
         return resp.read().decode("utf-8", errors="ignore")
 
 
-def classify_report(text: str) -> dict:
-    match = re.search(r"Niseko Avalanche Info No\.(\d+)[\s\S]{0,800}", text, re.I)
-    if match:
-        report_no = match.group(1)
-        snippet = match.group(0)
-    else:
-        report_no = None
-        snippet = text[:800]
+def strip_japanese(text: str) -> str:
+    # Remove Hiragana, Katakana, CJK ideographs, and full-width Japanese punctuation
+    cleaned = re.sub(r"[\u3000-\u303F\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uFF00-\uFFEF]+", " ", text)
+    return re.sub(r"\s+", " ", cleaned).strip()
 
+
+def extract_english_report(text: str) -> tuple[str | None, str]:
+    num_match = re.search(r"Niseko Avalanche Info(?:rmation)?\s*No\.?\s*(\d+)", text, re.I)
+    report_no = num_match.group(1) if num_match else None
+
+    # Remove Japanese characters first so we can cleanly isolate the English copy
+    en_text = strip_japanese(text)
+
+    # Prefer the second occurrence if the title appears twice (once in the JP header, once for EN)
+    matches = list(re.finditer(r"Niseko Avalanche Info(?:rmation)?\s*No\.?\s*\d+[^a-zA-Z]*", en_text, re.I))
+    if len(matches) >= 2:
+        start = matches[1].start()
+    elif matches:
+        start = matches[0].start()
+    else:
+        start = 0
+
+    snippet = en_text[start : start + 500].strip()
+    return report_no, snippet
+
+
+def classify_report(text: str) -> dict:
+    report_no, snippet = extract_english_report(text)
     lower = snippet.lower()
 
     if any(
@@ -62,7 +81,7 @@ def classify_report(text: str) -> dict:
         "badge": badge,
         "priority": priority,
         "tip": tip,
-        "snippet": snippet[:450].strip(),
+        "snippet": snippet,
         "source_url": NISEKO_URL,
     }
 
