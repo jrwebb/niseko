@@ -38,7 +38,7 @@ def extract_english_report(text: str) -> tuple[str | None, str]:
     else:
         start = 0
 
-    snippet = en_text[start : start + 1500].strip()
+    snippet = en_text[start : start + 1800].strip()
     return report_no, snippet
 
 
