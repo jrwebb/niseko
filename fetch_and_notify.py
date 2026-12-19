@@ -30,6 +30,7 @@ def extract_english_report(text: str) -> tuple[str | None, str]:
 
     en_text = strip_japanese(text)
 
+    # Locate the start of the English report
     matches = list(re.finditer(r"Niseko Avalanche Info(?:rmation)?\s*No\.?\s*\d+[^a-zA-Z]*", en_text, re.I))
     if len(matches) >= 2:
         start = matches[1].start()
@@ -38,7 +39,20 @@ def extract_english_report(text: str) -> tuple[str | None, str]:
     else:
         start = 0
 
-    snippet = en_text[start : start + 1800].strip()
+    remainder = en_text[start:]
+
+    # Stop right before the JMA weather map caption (or an older report header if present)
+    stop_match = re.search(
+        r"(Source\s*[:：]?\s*JMA\s+website|www\.jma\.go\.jp/bosai/weather_map)",
+        remainder,
+        re.I,
+    )
+    if stop_match:
+        snippet = remainder[: stop_match.start()].strip()
+    else:
+        # Fallback if the caption format ever changes
+        snippet = remainder[:1800].strip()
+
     return report_no, snippet
 
 
