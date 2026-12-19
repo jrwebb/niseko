@@ -20,7 +20,6 @@ def fetch_html(url: str) -> str:
 
 
 def strip_japanese(text: str) -> str:
-    # Remove Hiragana, Katakana, CJK ideographs, and full-width Japanese punctuation
     cleaned = re.sub(r"[\u3000-\u303F\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uFF00-\uFFEF]+", " ", text)
     return re.sub(r"\s+", " ", cleaned).strip()
 
@@ -29,10 +28,8 @@ def extract_english_report(text: str) -> tuple[str | None, str]:
     num_match = re.search(r"Niseko Avalanche Info(?:rmation)?\s*No\.?\s*(\d+)", text, re.I)
     report_no = num_match.group(1) if num_match else None
 
-    # Remove Japanese characters first so we can cleanly isolate the English copy
     en_text = strip_japanese(text)
 
-    # Prefer the second occurrence if the title appears twice (once in the JP header, once for EN)
     matches = list(re.finditer(r"Niseko Avalanche Info(?:rmation)?\s*No\.?\s*\d+[^a-zA-Z]*", en_text, re.I))
     if len(matches) >= 2:
         start = matches[1].start()
@@ -114,7 +111,7 @@ def send_ntfy(status: dict) -> None:
             "Priority": status["priority"],
             "Click": WEB_APP_URL,
             "Tags": f"{tag_map.get(status['level'], 'mountain_snow')},ski",
-            "Icon": "https://jrwebb.github.io/niseko/data/images/icon
+            "Icon": "https://jrwebb.github.io/niseko/data/images/icon.png"
         },
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
