@@ -114,6 +114,7 @@ def send_ntfy(status: dict) -> None:
             "Priority": status["priority"],
             "Click": WEB_APP_URL,
             "Tags": f"{tag_map.get(status['level'], 'mountain_snow')},ski",
+            "Icon": "https://jrwebb.github.io/niseko/data/images/icon
         },
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
