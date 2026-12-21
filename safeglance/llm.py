@@ -1,4 +1,4 @@
-"""Gemini extraction of bulletin signals into a strict schema.
+"""Claude extraction of bulletin signals into a strict schema.
 
 The model only extracts facts. It never picks the Action State: rules.py does.
 """
@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from .rules import CLOSED, OPEN, UNKNOWN, Signals
 
-MODEL = os.environ.get("SAFEGLANCE_MODEL", "gemini-3.5-flash-lite")
+MODEL = os.environ.get("SAFEGLANCE_MODEL", "claude-opus-5-5")
 
 
 class Hazard(BaseModel):
@@ -59,30 +59,29 @@ Rules:
 
 
 def available() -> bool:
-    return bool(os.environ.get("GEMINI_API_KEY"))
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+class ExtractionFailed(RuntimeError):
+    pass
 
 
 def extract(full_text: str) -> Extraction:
-    from google import genai
-    from google.genai import types
+    import anthropic
 
-    # Keep the client in a variable: chaining it inline lets the HTTP client be
-    # garbage-collected before the request completes.
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    response = client.models.generate_content(
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    response = client.messages.parse(
         model=MODEL,
-        contents=f"Today's bulletin:\n\n{full_text}",
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
-            response_mime_type="application/json",
-            response_schema=Extraction,
-            temperature=0.0,
-        ),
+        max_tokens=16000,
+        system=SYSTEM_INSTRUCTION,
+        output_config={"effort": "medium"},
+        messages=[{"role": "user", "content": f"Today's bulletin:\n\n{full_text}"}],
+        output_format=Extraction,
     )
-    parsed = response.parsed
-    if parsed is None:
-        parsed = Extraction.model_validate_json(response.text)
-    return parsed
+    if response.stop_reason != "end_turn" or response.parsed_output is None:
+        # Refusal or truncation: run.py falls back to the keyword rules.
+        raise ExtractionFailed(f"stop_reason={response.stop_reason}")
+    return response.parsed_output
 
 
 def to_signals(ex: Extraction) -> Signals:

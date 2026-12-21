@@ -1,7 +1,7 @@
 """Run the rules over every bulletin on the home page (about the last 10 days).
 
     python -m safeglance.backtest              # keywords only
-    GEMINI_API_KEY=... python -m safeglance.backtest --llm
+    ANTHROPIC_API_KEY=... python -m safeglance.backtest --llm
     python -m safeglance.backtest --html saved_page.html
 """
 from __future__ import annotations
