@@ -112,7 +112,7 @@ def build_payload(b: bl.Bulletin, previous_gates: str | None, use_llm: bool) -> 
         "previous_gates": previous_gates,
         "reasons": reasons[:6],
         "summary": extraction.summary if extraction else None,
-        "exit_ramp": (extraction.exit_ramp if extraction else None) or rules.DEFAULT_EXIT_RAMPS[state],
+        "why_today": (extraction.why_today if extraction else None) or rules.DEFAULT_WHY_TODAY[state],
         "hazards": [h.model_dump() for h in extraction.hazards][:3] if extraction else keyword_hazards(b.english_text),
         "conditions": conditions,
         "extraction": method,
@@ -136,7 +136,7 @@ def send_push(payload: dict) -> None:
         return
     number = payload["bulletin"]["number"]
     title = f"Niseko #{number}: {payload['banner']}" if number else payload["banner"]
-    body = payload["exit_ramp"]
+    body = payload["why_today"]
     if payload.get("hazards"):
         body += "\n\n" + " · ".join(h["label"] for h in payload["hazards"])
     req = urllib.request.Request(

@@ -16,7 +16,7 @@
     "Accident reported: \"An avalanche accident occurred at Mikaeri yesterday.\""
   ],
   "summary": null,
-  "exit_ramp": "Today's bulletin is a serious warning. Nobody gets a second run after an avalanche.",
+  "why_today": "The avalanche bulletin carries a serious warning today. Conditions outside the ropes are dangerous.",
   "hazards": [],
   "conditions": {
     "base_temp_c": -11.0,

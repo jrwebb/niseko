@@ -150,9 +150,9 @@ BANNERS = {
     GREEN: "GREAT DAY INBOUNDS",
 }
 
-DEFAULT_EXIT_RAMPS = {
-    RED: "Today's bulletin is a serious warning. Nobody gets a second run after an avalanche.",
-    ORANGE: "Wind is building fragile slabs and cornices. Ropes are there because of what you can't see.",
-    BLUE: "There isn't enough snow off-piste yet. Rocks and stumps are hiding just under the surface.",
-    GREEN: "Gates are for riders with a beacon, shovel, probe and a partner. Without them, stay inbounds.",
+DEFAULT_WHY_TODAY = {
+    RED: "The avalanche bulletin carries a serious warning today. Conditions outside the ropes are dangerous.",
+    ORANGE: "Wind is building slabs and fragile cornices on the upper mountain. They can break with little warning.",
+    BLUE: "There isn't enough snow off-piste yet. Rocks, stumps and bushes sit just under the surface.",
+    GREEN: "Some gates are open, but only for riders with avalanche gear, training and a partner.",
 }

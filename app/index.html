@@ -73,11 +73,13 @@
     .stale.show { display: block; }
 
     .quote {
-      margin-top: 16px; padding: 14px 16px; border: 3px solid var(--ink); border-radius: 16px; background: #fff;
-      font-size: 17px; font-weight: 700; line-height: 1.35; position: relative; cursor: pointer;
+      margin-top: 16px; padding: 14px 52px 14px 16px; border: 3px solid var(--ink); border-radius: 16px; background: #fff;
+      font-size: 17px; font-weight: 700; line-height: 1.35; position: relative;
     }
-    .quote::before { content: "SAY THIS"; display: block; font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--state-deep); margin-bottom: 4px; }
-    .quote small { display: block; margin-top: 8px; font-size: 11px; font-weight: 700; opacity: .55; }
+    .quote::before { content: "WHY TODAY"; display: block; font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--state-deep); margin-bottom: 4px; }
+    .share { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 10px;
+      background: var(--paper); display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .share svg { width: 18px; height: 18px; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .chip {
@@ -145,9 +147,11 @@
         <div id="cat"></div>
         <div class="banner" id="banner">CHECKING…</div>
       </div>
-      <div class="quote" id="quote" role="button" tabindex="0">
+      <div class="quote" id="quote">
         <span id="quoteText">Loading today's bulletin…</span>
-        <small>Tap to share with your friends</small>
+        <button class="share" id="share" aria-label="Share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        </button>
       </div>
       <div class="chips" id="hazards"></div>
       <div class="pill" id="pill"><b>WHY INBOUNDS</b><span>The bulletin itself says: “Inbounds rescue will be prioritised.” Outside the ropes, you wait.</span></div>
@@ -207,10 +211,10 @@ const PREVIEW_BANNER = {
   GATES_OPEN: "GREAT DAY INBOUNDS",
 };
 const PREVIEW_RAMP = {
-  HIGH_RISK_STAY_OUT: "Today's bulletin is a serious warning. Nobody gets a second run after an avalanche.",
-  WIND_SLAB_ALERT: "Wind is building fragile slabs and cornices. Ropes are there because of what you can't see.",
-  GROOMERS_ONLY: "There isn't enough snow off-piste yet. Rocks and stumps are hiding just under the surface.",
-  GATES_OPEN: "Gates are for riders with a beacon, shovel, probe and a partner. Without them, stay inbounds.",
+  HIGH_RISK_STAY_OUT: "The avalanche bulletin carries a serious warning today. Conditions outside the ropes are dangerous.",
+  WIND_SLAB_ALERT: "Wind is building slabs and fragile cornices on the upper mountain. They can break with little warning.",
+  GROOMERS_ONLY: "There isn't enough snow off-piste yet. Rocks, stumps and bushes sit just under the surface.",
+  GATES_OPEN: "Some gates are open, but only for riders with avalanche gear, training and a partner.",
 };
 const HAZARD_ICON = { cornice: "⛰️", slab: "🧱", wind: "💨", visibility: "🌫️", rocks: "🪨", trees: "🌲", gully: "🕳️", cold: "🥶", storm: "🌨️" };
 const LAT = 42.8047, LON = 140.6875;
@@ -315,7 +319,7 @@ async function loadStatus() {
   $("cat").innerHTML = catSVG(state);
   $("haikuCat").innerHTML = catSVG(state).replace('class="cat"', 'class="cat" style="width:46%"');
   $("banner").textContent = s.banner;
-  $("quoteText").textContent = preview ? PREVIEW_RAMP[preview] : s.exit_ramp;
+  $("quoteText").textContent = preview ? PREVIEW_RAMP[preview] : (s.why_today || s.exit_ramp);
   $("summary").textContent = s.summary || "";
   $("bulletinLink").href = s.bulletin.url;
 
@@ -333,7 +337,7 @@ async function loadStatus() {
   return s;
 }
 
-$("quote").addEventListener("click", async () => {
+$("share").addEventListener("click", async () => {
   const text = `${$("banner").textContent}: ${$("quoteText").textContent}`;
   try {
     if (navigator.share) { await navigator.share({ text }); return; }

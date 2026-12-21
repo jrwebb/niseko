@@ -40,8 +40,12 @@ class Extraction(BaseModel):
     )
     thin_cover: bool = Field(description="True if off-piste has rocks, stumps, bamboo, bushes or too little snow.")
     summary: str = Field(description="One plain-English sentence under 20 words for a resort skier.")
-    exit_ramp: str = Field(
-        description="One punchy sentence under 25 words, grounded only in today's facts, that a young rider could say to friends to explain why not to duck the ropes today."
+    why_today: str = Field(
+        description=(
+            "One or two plain factual sentences, under 30 words, stating the main reason from today's bulletin "
+            "to stay inside the ropes. Third person, calm tone, no slang, no instructions, no 'I' or 'we'. "
+            "Example: 'An avalanche caught a skier at Mikaeri yesterday. Gate 10 stays closed this season.'"
+        )
     )
     hazards: List[Hazard] = Field(description="Up to 3 most important hazards today.")
     base_temp_c: Optional[float] = Field(None, description="Resort base temperature in C, if given.")

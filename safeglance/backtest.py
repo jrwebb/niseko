@@ -29,7 +29,7 @@ def main() -> None:
             print(f"      - {r}")
         if p.get("summary"):
             print(f"      summary: {p['summary']}")
-            print(f"      say this: {p['exit_ramp']}")
+            print(f"      why today: {p['why_today']}")
             print(f"      hazards: {', '.join(h['label'] for h in p['hazards'])}")
         if p.get("extraction_error"):
             print(f"      LLM error: {p['extraction_error']}")
