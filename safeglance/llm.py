@@ -28,7 +28,11 @@ class Extraction(BaseModel):
         )
     )
     danger_high: bool = Field(
-        description="True if avalanche risk is described as high, very high or extreme, or riders are told to avoid steep slopes or gullies, or there is a severe storm or blizzard."
+        description=(
+            "True if today's avalanche risk is rated high, very high or extreme, riders are told to avoid steep slopes "
+            "or gullies, or a severe storm or blizzard is happening now. A forecast that risk will rise later, with "
+            "risk low today, is not enough: use wind_or_slab_caution for that."
+        )
     )
     accident_reported: bool = Field(description="True if an avalanche accident in the last few days is reported.")
     wind_or_slab_caution: bool = Field(
@@ -55,6 +59,7 @@ Rules:
 - Background or history (past seasons, why a rule exists) is not today's condition.
 - When unsure whether something is safe, choose the more cautious value.
 - Plain English, no jargon. Never say a slope or day is "safe".
+- The bulletin comes from the Niseko Avalanche Institute, not ski patrol. Attribute it correctly.
 """
 
 

@@ -1,4 +1,4 @@
-name: SafeGlance test run (temporary)
+name: SafeGlance test run (temporary, run 2)
 
 on:
   push:
