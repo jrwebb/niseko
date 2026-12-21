@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T23:38:33+09:00",
+  "bulletin": {
+    "number": 10,
+    "date": "2026-12-21",
+    "published_at": "2026-12-21T08:12:58+09:00",
+    "url": "https://niseko.nadare.info/2026/12/21/%e3%83%8b%e3%82%bb%e3%82%b3%e9%9b%aa%e5%b4%a9%e6%83%85%e5%a0%b1%e7%ac%ac10%e5%8f%b7-niseko-avalanche-info-no-10/"
+  },
+  "action_state": "HIGH_RISK_STAY_OUT",
+  "banner": "STAY ON THE GROOMERS",
+  "gates_status": "CLOSED",
+  "previous_gates": "CLOSED",
+  "reasons": [
+    "Accident reported: \"The Council concluded the Anbetsu fatality happened because that trust broke down.\"",
+    "Accident reported: \"An avalanche accident occurred at Mikaeri yesterday.\""
+  ],
+  "summary": null,
+  "exit_ramp": "Today's bulletin is a serious warning. Nobody gets a second run after an avalanche.",
+  "hazards": [],
+  "conditions": {
+    "base_temp_c": -11.0,
+    "new_snow_cm": 0.0,
+    "visibility": "GOOD",
+    "mountain_wind_ms": 2.1
+  },
+  "extraction": "keywords",
+  "model": null,
+  "extraction_error": null
+}

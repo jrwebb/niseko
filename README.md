@@ -26,3 +26,19 @@ A lightweight web app and push-notification system that checks the official Nise
 ## 🛠️ Infrastructure Overview
 
 * **Scraper:** `fetch_and_notify.py` runs automatically via
+
+
+---
+
+## SafeGlance (new app, `app/`)
+
+A three-panel web app (avalanche status, snow and weather, haiku) at `/app/`.
+
+* **Pipeline:** `safeglance/` fetches the newest bulletin, asks Gemini (`gemini-3.5-flash-lite`) to extract facts, then fixed rules in `safeglance/rules.py` pick one of four states: `HIGH_RISK_STAY_OUT`, `WIND_SLAB_ALERT`, `GROOMERS_ONLY`, `GATES_OPEN`. Worst signal wins; green needs the bulletin to say the gates are open.
+* **Without a Gemini key** it still works, using keyword rules only (more cautious, fewer details).
+* **Schedule:** `.github/workflows/safeglance.yml` checks every 30 minutes from 06:15 to 08:45 JST and sends one ntfy push per bulletin.
+* **Output:** `data/safeglance/latest.json` plus a dated archive.
+* **Secrets:** add `GEMINI_API_KEY` in Settings → Secrets and variables → Actions. `NTFY_TOPIC` is reused.
+* **Preview each state:** open `/app/?preview=GATES_OPEN` (or any state name).
+* **Back-test:** `python -m safeglance.backtest` runs the rules over the ~10 bulletins on the home page. Tests: `python -m unittest discover tests`.
+* **Cat art:** placeholder stickers are drawn in `catSVG()` in `app/index.html`; swap for real images later.

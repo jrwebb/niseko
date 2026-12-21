@@ -23,7 +23,7 @@ jobs:
 
       - name: Fetch report & send alert
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # Push now comes from the SafeGlance workflow, so this job only updates status.json.
           WEB_APP_URL: ${{ secrets.WEB_APP_URL }}
         run: python fetch_and_notify.py
 
