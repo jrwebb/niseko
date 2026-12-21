@@ -6,130 +6,142 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SafeGlance" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#0a0d12" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="../data/images/icon.png" />
   <title>SafeGlance Niseko</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #111111;
-      --paper: #fff8ec;
-      --state: #8a8a8a;
-      --state-deep: #555;
-      --display: "Dela Gothic One", "Arial Black", system-ui, sans-serif;
+      --bg: #0a0d12;
+      --panel: #121821;
+      --line: rgba(255,255,255,.12);
+      --text: #eef2f6;
+      --muted: #8b97a6;
+      --state: #8b97a6;
+      --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
       --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
-    [data-state="HIGH_RISK_STAY_OUT"] { --state: #e5342b; --state-deep: #9e1c16; }
-    [data-state="WIND_SLAB_ALERT"]    { --state: #ff8a1f; --state-deep: #b85400; }
-    [data-state="GROOMERS_ONLY"]      { --state: #2f6fde; --state-deep: #173f8a; }
-    [data-state="GATES_OPEN"]         { --state: #22b573; --state-deep: #0f6e43; }
+    [data-state="HIGH_RISK_STAY_OUT"] { --state: #ff3b30; }
+    [data-state="WIND_SLAB_ALERT"]    { --state: #ff9f0a; }
+    [data-state="GROOMERS_ONLY"]      { --state: #3d8bff; }
+    [data-state="GATES_OPEN"]         { --state: #2fd27a; }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--ink); color: var(--ink); font-family: var(--body); }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--body); }
     body { overflow: hidden; -webkit-font-smoothing: antialiased; }
-
-    .app { height: 100dvh; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; background: var(--paper); }
+    .app {
+      height: 100dvh; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto;
+      background:
+        radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--state) 22%, transparent), transparent 70%),
+        var(--bg);
+    }
 
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
-      background: var(--ink); color: var(--paper);
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: calc(env(safe-area-inset-top) + 12px) 18px 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .brand { font-family: var(--display); font-size: 17px; letter-spacing: .02em; }
-    .brand span { color: var(--state); }
-    .meta { font-size: 11px; font-weight: 700; text-align: right; opacity: .85; line-height: 1.3; }
+    .brand { font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: .04em; line-height: 1; text-transform: uppercase; }
+    .brand small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-top: 4px; }
+    .meta { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); text-align: right; line-height: 1.5; text-transform: uppercase; }
 
     .pager { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .pager::-webkit-scrollbar { display: none; }
-    .panel { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 16px 16px 24px; }
+    .panel { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 16px 18px 28px; }
 
-    /* Panel 1: avalanche */
-    .hero {
-      position: relative; border: 4px solid var(--ink); border-radius: 22px; overflow: hidden;
-      background-color: var(--state);
-      background-image: radial-gradient(rgba(0,0,0,.16) 1.6px, transparent 1.7px);
-      background-size: 11px 11px;
-      box-shadow: 6px 6px 0 var(--ink);
-      padding: 8px 12px 16px; text-align: center;
-    }
-    .cat { width: 64%; max-width: 250px; display: block; margin: 0 auto; filter: drop-shadow(4px 5px 0 rgba(0,0,0,.25)); }
-    .banner {
-      display: inline-block; margin-top: 6px; padding: 8px 14px 9px;
-      font-family: var(--display); font-size: clamp(22px, 7.4vw, 32px); line-height: 1.05;
-      background: var(--paper); border: 4px solid var(--ink); border-radius: 14px;
-      box-shadow: 4px 4px 0 var(--ink); transform: rotate(-2deg);
-    }
-    .state-tag {
-      position: absolute; z-index: 2; top: 10px; left: 10px; font-size: 11px; font-weight: 900; letter-spacing: .06em;
-      background: var(--ink); color: var(--paper); padding: 5px 9px; border-radius: 999px;
-    }
-    .stale {
-      display: none; margin: 0 0 12px; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 12px;
-      background: #ffe14d; font-size: 13px; font-weight: 700;
-    }
+    .label { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+
+    .stale { display: none; margin-bottom: 14px; padding: 10px 12px; border-left: 3px solid #ffd60a; background: rgba(255,214,10,.08); font-size: 13px; color: #ffe680; }
     .stale.show { display: block; }
 
-    .quote {
-      margin-top: 16px; padding: 14px 52px 14px 16px; border: 3px solid var(--ink); border-radius: 16px; background: #fff;
-      font-size: 17px; font-weight: 700; line-height: 1.35; position: relative;
+    /* Hero */
+    .hero { position: relative; border-radius: 4px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+    .ridge { display: block; width: 100%; height: auto; }
+    .hero-body { padding: 0 18px 18px; margin-top: -34px; position: relative; }
+    .status-line { position: absolute; top: 14px; left: 16px; display: flex; align-items: center; gap: 8px; z-index: 1; }
+    .status-line .label { color: var(--text); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--state); box-shadow: 0 0 0 4px color-mix(in srgb, var(--state) 25%, transparent); }
+    .banner {
+      font-family: var(--display); font-weight: 900; text-transform: uppercase;
+      font-size: clamp(54px, 17vw, 84px); line-height: .86; letter-spacing: .005em;
+      margin: 10px 0 0; color: var(--text);
     }
-    .quote::before { content: "WHY TODAY"; display: block; font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--state-deep); margin-bottom: 4px; }
-    .share { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 10px;
-      background: var(--paper); display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .share svg { width: 18px; height: 18px; }
+    .banner .accent { color: var(--state); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 3px solid var(--ink); border-radius: 999px;
-      background: var(--paper); font-size: 13px; font-weight: 800;
-    }
-    .chip i { font-style: normal; }
+    .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 18px; }
+    .seg { height: 6px; border-radius: 2px; background: rgba(255,255,255,.1); }
+    .seg.on { background: var(--state); }
+    .scale-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .scale-labels span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+    .scale-labels span.on { color: var(--text); font-weight: 700; }
 
+    .why { margin-top: 14px; padding: 14px 52px 16px 16px; border: 1px solid var(--line); border-left: 3px solid var(--state); background: var(--panel); position: relative; border-radius: 4px; }
+    .why p { margin: 8px 0 0; font-size: 17px; line-height: 1.4; font-weight: 600; }
+    .share { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .share svg { width: 16px; height: 16px; }
 
-    .foot { margin-top: 18px; font-size: 12px; line-height: 1.45; opacity: .75; }
-    .foot a { color: inherit; font-weight: 800; }
+    .hazards { margin-top: 14px; border-top: 1px solid var(--line); }
+    .hz { display: flex; gap: 14px; align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+    .hz .n { font-family: var(--mono); font-size: 11px; color: var(--state); font-weight: 700; }
+    .hz .t { font-size: 15px; font-weight: 600; }
 
-    h2 { font-family: var(--display); font-size: 26px; margin: 4px 0 12px; }
-    .card { border: 3px solid var(--ink); border-radius: 18px; background: #fff; padding: 14px; margin-bottom: 14px; box-shadow: 4px 4px 0 var(--ink); }
-    .card h3 { margin: 0 0 10px; font-size: 11px; letter-spacing: .1em; font-weight: 900; }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .stat { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 10px; }
-    .stat .v { font-family: var(--display); font-size: 24px; line-height: 1; }
-    .stat .l { font-size: 11px; font-weight: 800; margin-top: 4px; opacity: .7; }
-    .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .day { text-align: center; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 4px; }
-    .day .d { font-weight: 900; font-size: 12px; }
-    .day .s { font-family: var(--display); font-size: 20px; margin: 4px 0; }
-    .day .x { font-size: 11px; font-weight: 700; opacity: .75; }
-    .muted { font-size: 12px; opacity: .65; line-height: 1.4; }
+    .foot { margin-top: 18px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+    .foot a { color: var(--text); }
 
-    .haiku-card {
-      border: 4px solid var(--ink); border-radius: 22px; padding: 28px 20px; text-align: center; box-shadow: 6px 6px 0 var(--ink);
-      background-color: #ffd6e7;
-      background-image: radial-gradient(rgba(0,0,0,.08) 1.6px, transparent 1.7px); background-size: 11px 11px;
-    }
-    .haiku { font-family: var(--display); font-size: 22px; line-height: 1.6; white-space: pre-line; margin: 10px 0 0; }
-    .haiku-photo { max-width: 100%; border: 3px solid var(--ink); border-radius: 14px; margin-top: 16px; }
+    /* Weather */
+    h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: .9; margin: 4px 0 16px; }
+    .board { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); margin-bottom: 14px; }
+    .board .label { padding: 12px 14px 0; display: block; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .cell { padding: 12px 14px 14px; border-top: 1px solid var(--line); }
+    .cell:nth-child(odd) { border-right: 1px solid var(--line); }
+    .grid.first .cell:nth-child(-n+2) { border-top: 0; }
+    .cell .v { font-family: var(--display); font-weight: 800; font-size: 38px; line-height: 1; }
+    .cell .v small { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+    .cell .l { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+    .days { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 10px; }
+    .day { padding: 12px 10px 14px; text-align: left; }
+    .day + .day { border-left: 1px solid var(--line); }
+    .day .d { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); }
+    .day .s { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.1; }
+    .day .s small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .day .x { font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.6; }
+    .muted { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .muted a { color: var(--text); }
 
-    nav { display: flex; justify-content: center; gap: 6px; padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px); background: var(--ink); }
+    /* Haiku as a lift ticket */
+    .ticket { position: relative; margin-top: 6px; border-radius: 10px; background: #f3f0e8; color: #111; overflow: hidden; }
+    .ticket::before, .ticket::after { content: ""; position: absolute; top: 96px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); }
+    .ticket::before { left: -11px; } .ticket::after { right: -11px; }
+    .t-top { padding: 16px 18px 18px; border-bottom: 2px dashed rgba(0,0,0,.25); background: var(--state); color: #0a0d12; }
+    .t-top .label { color: rgba(0,0,0,.6); }
+    .t-top .title { font-family: var(--display); font-weight: 900; font-size: 34px; text-transform: uppercase; line-height: .95; margin-top: 4px; }
+    .t-body { padding: 22px 18px 18px; }
+    .haiku { font-family: var(--body); font-size: 21px; font-weight: 600; line-height: 1.55; white-space: pre-line; margin: 0; }
+    .t-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: rgba(0,0,0,.55); }
+    .barcode { height: 34px; width: 120px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px); }
+    .haiku-photo { max-width: 100%; border-radius: 6px; margin-top: 16px; }
+
+    nav { display: flex; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--bg); }
     nav button {
-      border: 0; background: transparent; color: var(--paper); opacity: .55; font: 800 12px var(--body);
-      padding: 8px 12px; border-radius: 999px; letter-spacing: .04em;
+      flex: 1; border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .14em;
+      padding: 14px 4px 13px; border-top: 2px solid transparent; margin-top: -1px;
     }
-    nav button.on { opacity: 1; background: var(--state); color: var(--ink); }
+    nav button.on { color: var(--text); border-top-color: var(--state); }
 
-    .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--text); color: var(--bg);
+      padding: 8px 14px; border-radius: 4px; font: 600 12px var(--mono); opacity: 0; transition: opacity .2s; pointer-events: none; }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 <div class="app" id="app" data-state="LOADING">
   <header>
-    <div class="brand">SAFE<span>GLANCE</span></div>
+    <div class="brand">SafeGlance<small>NISEKO · AVALANCHE</small></div>
     <div class="meta" id="meta">Loading…</div>
   </header>
 
@@ -137,46 +149,76 @@
     <section class="panel" id="p-avalanche" aria-label="Avalanche status">
       <div class="stale" id="stale"></div>
       <div class="hero">
-        <div class="state-tag" id="stateTag">…</div>
-        <div id="cat"></div>
-        <div class="banner" id="banner">CHECKING…</div>
+        <svg class="ridge" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--state)" stop-opacity=".55"/>
+              <stop offset="1" stop-color="var(--state)" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="contours" width="400" height="170" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1">
+                <path d="M-10 40 C60 20 120 60 200 34 S330 10 410 30"/><path d="M-10 58 C60 38 130 78 205 52 S330 28 410 48"/>
+                <path d="M-10 76 C70 56 135 96 210 70 S335 46 410 66"/><path d="M-10 94 C70 74 140 114 215 88 S340 64 410 84"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="400" height="170" fill="url(#sky)"/>
+          <rect width="400" height="170" fill="url(#contours)"/>
+          <path d="M0 150 L52 112 L78 122 L118 84 L150 102 L196 46 L228 70 L252 58 L300 104 L330 92 L400 132 L400 170 L0 170 Z" fill="#1b2430"/>
+          <path d="M196 46 L212 58 L204 62 L222 66 L228 70 L252 58 L262 70 L250 72 L238 80 L226 76 L214 80 L204 70 L190 72 L182 64 Z" fill="#eef2f6" opacity=".9"/>
+          <path d="M0 150 L52 112 L78 122 L118 84 L150 102 L196 46 L228 70 L252 58 L300 104 L330 92 L400 132" fill="none" stroke="var(--state)" stroke-width="2"/>
+          <path d="M0 170 L0 158 L60 140 L120 150 L190 128 L260 146 L330 132 L400 150 L400 170 Z" fill="var(--panel)"/>
+        </svg>
+        <div class="status-line"><span class="dot"></span><span class="label" id="stateTag">Checking</span></div>
+        <div class="hero-body">
+          <h1 class="banner" id="banner">Checking…</h1>
+          <div class="scale" id="scale"><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
+          <div class="scale-labels" id="scaleLabels"><span>Gates open</span><span>Groomers</span><span>Wind slab</span><span>High risk</span></div>
+        </div>
       </div>
-      <div class="quote" id="quote">
-        <span id="quoteText">Loading today's bulletin…</span>
+
+      <div class="why">
+        <span class="label">Why today</span>
+        <p id="why">Loading today's bulletin…</p>
         <button class="share" id="share" aria-label="Share">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#eef2f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
         </button>
       </div>
-      <div class="chips" id="hazards"></div>
+
+      <div class="hazards" id="hazards"></div>
+
       <p class="foot">
-        Simplified from the <a id="bulletinLink" href="https://niseko.nadare.info/" target="_blank" rel="noopener">Niseko Avalanche Institute's bulletin</a>.
-        It is not a safety guarantee. Always follow ski patrol and the Niseko Rules.
+        Simplified from the <a id="bulletinLink" href="https://niseko.nadare.info/" target="_blank" rel="noopener">Niseko Avalanche Institute bulletin</a>.
+        Not a safety guarantee. Always follow ski patrol and the Niseko Rules.
       </p>
     </section>
 
     <section class="panel" id="p-weather" aria-label="Snow and weather">
-      <h2>Snow &amp; weather</h2>
-      <div class="card">
-        <h3>RIGHT NOW · NISEKO AT 1,000m</h3>
-        <div class="stats" id="now"><div class="muted">Loading forecast…</div></div>
-      </div>
-      <div class="card">
-        <h3>NEXT 3 DAYS</h3>
+      <h2>Snow &amp;<br>Weather</h2>
+      <div class="board">
+        <span class="label">Now · 1,000m</span>
+        <div class="grid first" id="now"><div class="cell muted">Loading forecast…</div></div>
         <div class="days" id="days"></div>
       </div>
-      <div class="card">
-        <h3>FROM THIS MORNING'S BULLETIN</h3>
-        <div class="stats" id="bulletinStats"></div>
+      <div class="board">
+        <span class="label">This morning's bulletin</span>
+        <div class="grid first" id="bulletinStats"></div>
       </div>
-      <p class="muted">Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Model forecast at 1,000m. Ridge-top conditions can be much harsher.</p>
+      <p class="muted">Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), model data at 1,000m. Ridge-top conditions can be much harsher.</p>
     </section>
 
     <section class="panel" id="p-haiku" aria-label="Daily haiku">
-      <h2 id="haikuTitle">Today's haiku</h2>
-      <div class="haiku-card">
-        <div id="haikuCat"></div>
-        <p class="haiku" id="haiku">…</p>
-        <img class="haiku-photo" id="haikuPhoto" alt="" hidden />
+      <h2>Daily<br>Haiku</h2>
+      <div class="ticket">
+        <div class="t-top">
+          <span class="label">Day pass · Niseko</span>
+          <div class="title" id="haikuTitle">Today's haiku</div>
+        </div>
+        <div class="t-body">
+          <p class="haiku" id="haiku">…</p>
+          <img class="haiku-photo" id="haikuPhoto" alt="" hidden />
+          <div class="t-foot"><span id="ticketDate"></span><span class="barcode"></span></div>
+        </div>
       </div>
     </section>
   </main>
@@ -190,11 +232,12 @@
 <div class="toast" id="toast">Copied</div>
 
 <script>
+const STATES = ["GATES_OPEN", "GROOMERS_ONLY", "WIND_SLAB_ALERT", "HIGH_RISK_STAY_OUT"];
 const STATE_LABEL = {
-  HIGH_RISK_STAY_OUT: "HIGH RISK",
-  WIND_SLAB_ALERT: "WIND SLAB ALERT",
-  GROOMERS_ONLY: "GROOMERS ONLY",
-  GATES_OPEN: "GATES OPEN",
+  HIGH_RISK_STAY_OUT: "Status 4/4 · High risk",
+  WIND_SLAB_ALERT: "Status 3/4 · Wind slab alert",
+  GROOMERS_ONLY: "Status 2/4 · Groomers only",
+  GATES_OPEN: "Status 1/4 · Gates open",
 };
 const PREVIEW_BANNER = {
   HIGH_RISK_STAY_OUT: "STAY ON THE GROOMERS",
@@ -202,134 +245,66 @@ const PREVIEW_BANNER = {
   GROOMERS_ONLY: "GROOMERS ONLY TODAY",
   GATES_OPEN: "GREAT DAY INBOUNDS",
 };
-const PREVIEW_RAMP = {
+const PREVIEW_WHY = {
   HIGH_RISK_STAY_OUT: "The avalanche bulletin carries a serious warning today. Conditions outside the ropes are dangerous.",
   WIND_SLAB_ALERT: "Wind is building slabs and fragile cornices on the upper mountain. They can break with little warning.",
   GROOMERS_ONLY: "There isn't enough snow off-piste yet. Rocks, stumps and bushes sit just under the surface.",
   GATES_OPEN: "Some gates are open, but only for riders with avalanche gear, training and a partner.",
 };
-const HAZARD_ICON = { cornice: "⛰️", slab: "🧱", wind: "💨", visibility: "🌫️", rocks: "🪨", trees: "🌲", gully: "🕳️", cold: "🥶", storm: "🌨️" };
 const LAT = 42.8047, LON = 140.6875;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const todayJST = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-/* ---------- Placeholder maneki-neko stickers (swap for real art later) ---------- */
-function catSVG(state) {
-  const P = {
-    GATES_OPEN:         { body: "#f4fffa", patch: "#7fe3c4", line: "#111" },
-    GROOMERS_ONLY:      { body: "#f7c843", patch: "#e2a514", line: "#111" },
-    WIND_SLAB_ALERT:    { body: "#fffaf0", patch: "#f2862b", line: "#111", patch2: "#2a2a2a" },
-    HIGH_RISK_STAY_OUT: { body: "#1d1d1d", patch: "#1d1d1d", line: "#111", face: "#fff8ec" },
-  }[state] || { body: "#ddd", patch: "#bbb", line: "#111" };
-  const face = P.face || "#111";
-
-  // Shapes drawn twice: a thick white "sticker" halo, then the inked art.
-  let back = "", art = "", top = "";
-  // Ears, head, body
-  art += `<path d="M52 78 L60 26 L96 58 Z" fill="${P.body}"/><path d="M148 78 L140 26 L104 58 Z" fill="${P.body}"/>`;
-  art += `<path d="M62 40 L66 62 L84 56 Z" fill="#ff9fb2" stroke="none"/><path d="M138 40 L134 62 L116 56 Z" fill="#ff9fb2" stroke="none"/>`;
-  art += `<ellipse cx="100" cy="172" rx="62" ry="50" fill="${P.body}"/>`;
-  art += `<ellipse cx="100" cy="98" rx="66" ry="54" fill="${P.body}"/>`;
-  if (state === "WIND_SLAB_ALERT") {
-    art += `<path d="M62 60 Q78 48 92 56 Q86 76 66 80 Z" fill="${P.patch}" stroke="none"/><path d="M128 120 Q150 108 160 122 Q150 140 132 136 Z" fill="${P.patch2}" stroke="none"/><path d="M60 170 Q80 150 96 168 Q86 196 64 192 Z" fill="${P.patch}" stroke="none"/>`;
-  } else if (state === "GATES_OPEN") {
-    art += `<path d="M118 52 Q140 50 150 70 Q132 78 118 70 Z" fill="${P.patch}" stroke="none"/>`;
-  }
-  // Collar and bell
-  art += `<path d="M48 136 Q100 160 152 136" fill="none" stroke="#e03a3a" stroke-width="12" stroke-linecap="round"/>`;
-  art += `<circle cx="100" cy="156" r="11" fill="#f7c843"/><path d="M92 156 H108" stroke-width="3"/>`;
-
-  // Eyes and face
-  const F = `stroke="${face}"`;
-  if (state === "GATES_OPEN") {
-    art += `<path d="M36 96 Q100 70 164 96" fill="none" stroke="#111" stroke-width="7"/>`;
-    art += `<rect x="50" y="78" width="100" height="36" rx="18" fill="#7fe3ff"/><path d="M60 92 L76 84 M66 104 L90 88" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
-    art += `<path d="M90 128 Q95 134 100 128 Q105 134 110 128" fill="none" ${F} stroke-width="4" stroke-linecap="round"/>`;
-  } else if (state === "GROOMERS_ONLY") {
-    art += `<path d="M70 100 Q78 90 86 100 M114 100 Q122 90 130 100" fill="none" ${F} stroke-width="5" stroke-linecap="round"/>`;
-    art += `<path d="M90 122 Q95 130 100 122 Q105 130 110 122" fill="none" ${F} stroke-width="4" stroke-linecap="round"/>`;
-    art += `<ellipse cx="66" cy="116" rx="9" ry="5" fill="#ff9fb2" stroke="none"/><ellipse cx="134" cy="116" rx="9" ry="5" fill="#ff9fb2" stroke="none"/>`;
-  } else if (state === "WIND_SLAB_ALERT") {
-    art += `<circle cx="78" cy="98" r="12" fill="#fff"/><circle cx="122" cy="98" r="12" fill="#fff"/><circle cx="80" cy="92" r="5" fill="#111"/><circle cx="124" cy="92" r="5" fill="#111"/>`;
-    art += `<path d="M90 128 Q100 120 110 128" fill="none" ${F} stroke-width="4" stroke-linecap="round"/>`;
-    art += `<path d="M150 70 Q158 84 150 90 Q142 84 150 70 Z" fill="#7fd3ff" stroke-width="3"/>`;
-  } else {
-    art += `<path d="M66 98 L88 104 M134 98 L112 104" fill="none" ${F} stroke-width="6" stroke-linecap="round"/>`;
-    art += `<path d="M90 124 Q95 130 100 124 Q105 130 110 124" fill="none" ${F} stroke-width="4" stroke-linecap="round"/>`;
-  }
-  art += `<path d="M34 112 L62 116 M34 124 L62 122 M166 112 L138 116 M166 124 L138 122" ${F} stroke-width="3" stroke-linecap="round"/>`;
-  art += `<path d="M96 114 L104 114 L100 119 Z" fill="#ff9fb2" stroke-width="2"/>`;
-
-  // Pose and props
-  if (state === "GATES_OPEN") {
-    back += `<rect x="128" y="96" width="26" height="128" rx="13" transform="rotate(24 141 160)" fill="#ff5fa2"/>`;
-    top += `<ellipse cx="164" cy="44" rx="18" ry="22" fill="${P.body}"/><path d="M156 30 V40 M164 28 V40 M172 30 V40" stroke-width="3"/>`;
-    top += `<path d="M150 62 Q150 100 140 130" fill="none" stroke="${P.body}" stroke-width="22"/><path d="M150 62 Q150 100 140 130" fill="none"/>`;
-  } else if (state === "GROOMERS_ONLY") {
-    top += `<path d="M36 70 Q100 6 164 70 Z" fill="#e0408a"/><path d="M40 70 H160" stroke-width="10"/><circle cx="100" cy="22" r="13" fill="#fff"/>`;
-    top += `<path d="M152 168 L190 150" stroke="${P.body}" stroke-width="22" stroke-linecap="round"/><circle cx="192" cy="148" r="12" fill="${P.body}"/>`;
-    top += `<path d="M18 214 l8 -18 l6 12 l6 -16 l6 14 l8 -10 l2 18 Z" fill="#6b8f3a"/>`;
-  } else if (state === "WIND_SLAB_ALERT") {
-    top += `<path d="M10 14 Q60 -2 110 10 L190 6 L190 22 L120 28 Q60 34 10 28 Z" fill="#fff"/><path d="M96 12 L104 22 L96 30" fill="none" stroke="#e5342b" stroke-width="4"/>`;
-    top += `<path d="M44 140 L30 228 M156 140 L170 228" stroke-width="5"/><circle cx="46" cy="160" r="12" fill="${P.body}"/><circle cx="154" cy="160" r="12" fill="${P.body}"/>`;
-  } else {
-    top += `<path d="M120 236 Q100 250 80 236" fill="none"/>`;
-    top += `<path d="M56 196 H144 Q140 232 100 232 Q60 232 56 196 Z" fill="#f3e6cf"/><path d="M64 196 H136" stroke-width="5"/>`;
-    top += `<path d="M86 186 Q80 176 86 168 M100 186 Q94 174 100 164 M114 186 Q108 176 114 168" fill="none" stroke="#fff8ec" stroke-width="3"/>`;
-    top += `<rect x="40" y="142" width="120" height="22" rx="11" transform="rotate(32 100 153)" fill="${P.body}" stroke="#fff8ec"/>`;
-    top += `<rect x="40" y="142" width="120" height="22" rx="11" transform="rotate(-32 100 153)" fill="${P.body}" stroke="#fff8ec"/>`;
-  }
-
-  const all = back + art + top;
-  return `<svg class="cat" viewBox="-6 -10 212 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(STATE_LABEL[state] || "")} cat">
-    <g stroke="#fff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" class="halo">${all.replace(/fill="[^"]*"/g, 'fill="#fff"').replace(/stroke="(?!#fff")[^"]*"/g, 'stroke="#fff"')}</g>
-    <g stroke="${P.line}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${all}</g>
-  </svg>`;
+// Last word of the banner in the state colour: "STAY ON THE GROOMERS" -> GROOMERS highlighted.
+function bannerHTML(text) {
+  const words = String(text || "").trim().split(/\s+/);
+  const last = words.pop() || "";
+  return `${esc(words.join(" "))} <span class="accent">${esc(last)}</span>`;
 }
 
 /* ---------- Panel 1: avalanche ---------- */
 async function loadStatus() {
   let s;
   try {
-    const res = await fetch(`../data/safeglance/latest.json?t=${Date.now()}`);
-    s = await res.json();
+    s = await (await fetch(`../data/safeglance/latest.json?t=${Date.now()}`)).json();
   } catch (e) {
-    $("banner").textContent = "OPEN THE BULLETIN";
-    $("quoteText").textContent = "Couldn't load today's status. Check the official bulletin before riding.";
+    $("banner").textContent = "Check the bulletin";
+    $("why").textContent = "Couldn't load today's status. Read the official bulletin before riding.";
     return null;
   }
-  // ?preview=GATES_OPEN etc. lets you see each state's look without changing data.
+  // ?preview=GATES_OPEN etc. shows each state's look without changing data.
   const preview = new URLSearchParams(location.search).get("preview");
   if (preview && STATE_LABEL[preview]) {
-    s = { ...s, action_state: preview, banner: PREVIEW_BANNER[preview], hazards: s.hazards?.length ? s.hazards :
-      [{ icon: "cornice", label: "Fragile cornices above 800m" }, { icon: "slab", label: "Wind slabs on leeward slopes" }] };
+    s = { ...s, action_state: preview, banner: PREVIEW_BANNER[preview], why_today: PREVIEW_WHY[preview],
+      hazards: s.hazards?.length ? s.hazards : [{ label: "Fragile cornices above 800m" }, { label: "Wind slabs on leeward slopes" }] };
   }
   const state = s.action_state;
+  const idx = STATES.indexOf(state);
   $("app").dataset.state = state;
   $("stateTag").textContent = STATE_LABEL[state] || state;
-  $("cat").innerHTML = catSVG(state);
-  $("haikuCat").innerHTML = catSVG(state).replace('class="cat"', 'class="cat" style="width:46%"');
-  $("banner").textContent = s.banner;
-  $("quoteText").textContent = preview ? PREVIEW_RAMP[preview] : (s.why_today || s.exit_ramp);
+  $("banner").innerHTML = bannerHTML(s.banner);
+  $("why").textContent = s.why_today || s.exit_ramp || "";
   $("bulletinLink").href = s.bulletin.url;
+  [...$("scale").children].forEach((el, i) => el.classList.toggle("on", i === idx));
+  [...$("scaleLabels").children].forEach((el, i) => el.classList.toggle("on", i === idx));
 
-  $("hazards").innerHTML = (s.hazards || []).map(h =>
-    `<span class="chip"><i>${HAZARD_ICON[h.icon] || "⚠️"}</i>${esc(h.label)}</span>`).join("");
+  $("hazards").innerHTML = (s.hazards || []).map((h, i) =>
+    `<div class="hz"><span class="n">0${i + 1}</span><span class="t">${esc(h.label)}</span></div>`).join("");
 
   const pub = new Date(s.bulletin.published_at);
   const when = pub.toLocaleString("en-GB", { timeZone: "Asia/Tokyo", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  $("meta").innerHTML = `BULLETIN No.${esc(s.bulletin.number ?? "?")}<br>${esc(when)} JST`;
+  $("meta").innerHTML = `Bulletin No.${esc(s.bulletin.number ?? "?")}<br>${esc(when)} JST`;
 
   if (s.bulletin.date !== todayJST()) {
-    $("stale").textContent = `Today's bulletin isn't out yet (usually 07:30 to 08:30). This is No.${s.bulletin.number} from ${when}.`;
+    $("stale").textContent = `Today's bulletin isn't out yet (usually 07:30 to 08:30 JST). Showing No.${s.bulletin.number} from ${when}.`;
     $("stale").classList.add("show");
   }
   return s;
 }
 
 $("share").addEventListener("click", async () => {
-  const text = `${$("banner").textContent}: ${$("quoteText").textContent}`;
+  const text = `${$("banner").textContent}: ${$("why").textContent}`;
   try {
     if (navigator.share) { await navigator.share({ text }); return; }
     await navigator.clipboard.writeText(text);
@@ -340,8 +315,9 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add
 
 /* ---------- Panel 2: weather ---------- */
 const WMO = (c) => c === 0 ? "Clear" : c <= 3 ? "Cloudy" : c <= 48 ? "Fog" : c <= 67 ? "Rain" : c <= 77 ? "Snow" : c <= 82 ? "Showers" : c <= 86 ? "Snow showers" : "Storm";
-const stat = (v, l) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+const cell = (v, u, l) => `<div class="cell"><div class="v">${v}${u ? `<small>${u}</small>` : ""}</div><div class="l">${l}</div></div>`;
 const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : Number(v).toFixed(d);
+const snow = (v) => fmt(v, v < 10 ? 1 : 0);
 
 async function loadWeather() {
   // elevation=1000 asks Open-Meteo for mid-mountain conditions, not the valley floor.
@@ -357,18 +333,17 @@ async function loadWeather() {
     const hi = w.hourly.time.findIndex(t => t >= c.time.slice(0, 13));
     const vis = hi >= 0 ? w.hourly.visibility[hi] : null;
     $("now").innerHTML =
-      stat(`${fmt(c.temperature_2m)}°`, `TEMP · ${WMO(c.weather_code).toUpperCase()}`) +
-      stat(`${fmt(c.wind_speed_10m)}<small style="font-size:13px"> m/s</small>`, `WIND · GUSTS ${fmt(c.wind_gusts_10m)} m/s`) +
-      stat(`${fmt(w.daily.snowfall_sum[0], w.daily.snowfall_sum[0] < 10 ? 1 : 0)}<small style="font-size:13px"> cm</small>`, "SNOW TODAY") +
-      stat(vis === null ? "–" : `${fmt(vis / 1000, vis < 1000 ? 1 : 0)}<small style="font-size:13px"> km</small>`, "VISIBILITY");
+      cell(`${fmt(c.temperature_2m)}°`, "", `Temp · ${WMO(c.weather_code)}`) +
+      cell(fmt(c.wind_speed_10m), "m/s", `Wind · gusts ${fmt(c.wind_gusts_10m)}`) +
+      cell(snow(w.daily.snowfall_sum[0]), "cm", "Snow today") +
+      cell(vis === null ? "–" : fmt(vis / 1000, vis < 1000 ? 1 : 0), vis === null ? "" : "km", "Visibility");
     $("days").innerHTML = [1, 2, 3].map(i => {
       const d = new Date(w.daily.time[i] + "T00:00:00+09:00").toLocaleDateString("en-GB", { weekday: "short", timeZone: "Asia/Tokyo" });
-      return `<div class="day"><div class="d">${d.toUpperCase()}</div><div class="s">${fmt(w.daily.snowfall_sum[i], w.daily.snowfall_sum[i] < 10 ? 1 : 0)}cm</div>` +
-        `<div class="x">${fmt(w.daily.temperature_2m_min[i])}° / ${fmt(w.daily.temperature_2m_max[i])}°</div>` +
-        `<div class="x">gusts ${fmt(w.daily.wind_gusts_10m_max[i])} m/s</div></div>`;
+      return `<div class="day"><div class="d">${d.toUpperCase()}</div><div class="s">${snow(w.daily.snowfall_sum[i])}<small>cm</small></div>` +
+        `<div class="x">${fmt(w.daily.temperature_2m_min[i])}° / ${fmt(w.daily.temperature_2m_max[i])}°<br>gust ${fmt(w.daily.wind_gusts_10m_max[i])} m/s</div></div>`;
     }).join("");
   } catch (e) {
-    $("now").innerHTML = `<div class="muted">Forecast unavailable right now.</div>`;
+    $("now").innerHTML = `<div class="cell muted">Forecast unavailable right now.</div>`;
   }
 }
 
@@ -376,17 +351,18 @@ function bulletinStats(s) {
   if (!s) return;
   const c = s.conditions || {};
   $("bulletinStats").innerHTML =
-    stat(c.base_temp_c != null ? `${fmt(c.base_temp_c)}°` : "–", "BASE TEMP") +
-    stat(c.new_snow_cm != null ? `${fmt(c.new_snow_cm)}<small style="font-size:13px"> cm</small>` : "–", "NEW SNOW") +
-    stat(c.mountain_wind_ms != null ? `${fmt(c.mountain_wind_ms, 1)}<small style="font-size:13px"> m/s</small>` : "–", "TOP WIND READING") +
-    stat(c.visibility ? c.visibility.charAt(0) + c.visibility.slice(1).toLowerCase() : "–", "VISIBILITY");
+    cell(c.base_temp_c != null ? `${fmt(c.base_temp_c)}°` : "–", "", "Base temp") +
+    cell(c.new_snow_cm != null ? fmt(c.new_snow_cm) : "–", c.new_snow_cm != null ? "cm" : "", "New snow") +
+    cell(c.mountain_wind_ms != null ? fmt(c.mountain_wind_ms, 1) : "–", c.mountain_wind_ms != null ? "m/s" : "", "Top wind reading") +
+    cell(c.visibility ? c.visibility.charAt(0) + c.visibility.slice(1).toLowerCase() : "–", "", "Visibility");
 }
 
 /* ---------- Panel 3: haiku (reuses v1's data/dad_notes.json) ---------- */
 async function loadHaiku() {
+  const today = todayJST(), md = today.slice(5);
+  $("ticketDate").textContent = `VALID ${today.replaceAll("-", ".")}`;
   try {
     const n = await (await fetch(`../data/dad_notes.json?t=${Date.now()}`)).json();
-    const today = todayJST(), md = today.slice(5);
     const match = (n.dated_notes || []).find(x => x.date === today || x.date === md);
     let title, lines, image;
     if (match) {
