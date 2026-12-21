@@ -1,4 +1,4 @@
-# 🏔️ Emily's Snow Report (Niseko Companion)
+# 🏔️ Niseko SafeGlance
 
 A lightweight web app and push-notification system that checks the official Niseko Avalanche Information report every morning at 05:20 JST, classifies the danger level, and pushes a daily safety alert to iPhone (via ntfy) and displays a daily haiku from home.
 
