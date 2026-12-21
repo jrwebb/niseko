@@ -27,6 +27,12 @@ def main() -> None:
         print(f"No.{b.number:<3} {b.date}  {p['action_state']:<20} gates={gates:<7} via {p['extraction']}")
         for r in p["reasons"][:3]:
             print(f"      - {r}")
+        if p.get("summary"):
+            print(f"      summary: {p['summary']}")
+            print(f"      say this: {p['exit_ramp']}")
+            print(f"      hazards: {', '.join(h['label'] for h in p['hazards'])}")
+        if p.get("extraction_error"):
+            print(f"      LLM error: {p['extraction_error']}")
 
 
 if __name__ == "__main__":
