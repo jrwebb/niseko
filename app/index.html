@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SafeGlance" />
-  <meta name="theme-color" content="#0a0d12" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="../data/images/icon.png" />
   <title>SafeGlance Niseko</title>
@@ -15,194 +15,231 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0d12;
-      --panel: #121821;
-      --line: rgba(255,255,255,.12);
-      --text: #eef2f6;
-      --muted: #8b97a6;
+      --bg: #e8ecf0;
+      --card: #ffffff;
+      --ink: #111418;
+      --line: rgba(17,20,24,.14);
+      --muted: #5d6874;
       --state: #8b97a6;
+      --state-ink: #111418;
       --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
       --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
-    [data-state="HIGH_RISK_STAY_OUT"] { --state: #ff3b30; }
-    [data-state="WIND_SLAB_ALERT"]    { --state: #ff9f0a; }
-    [data-state="GROOMERS_ONLY"]      { --state: #3d8bff; }
-    [data-state="GATES_OPEN"]         { --state: #2fd27a; }
+    [data-state="HIGH_RISK_STAY_OUT"] { --state: #ec3a2f; --state-ink: #fff; }
+    [data-state="WIND_SLAB_ALERT"]    { --state: #ff9a0d; --state-ink: #111418; }
+    [data-state="GROOMERS_ONLY"]      { --state: #2f6bff; --state-ink: #fff; }
+    [data-state="GATES_OPEN"]         { --state: #14b06a; --state-ink: #fff; }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--body); }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--body); }
     body { overflow: hidden; -webkit-font-smoothing: antialiased; }
+    button { font-family: inherit; color: inherit; }
     .app {
       height: 100dvh; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto;
-      background:
-        radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--state) 22%, transparent), transparent 70%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(17,20,24,.09) 1px, transparent 1.3px);
+      background-size: 12px 12px;
     }
 
     header {
       display: flex; justify-content: space-between; align-items: flex-end;
       padding: calc(env(safe-area-inset-top) + 12px) 18px 10px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 3px solid var(--ink); background: var(--card);
     }
-    .brand { font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: .04em; line-height: 1; text-transform: uppercase; }
-    .brand small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-top: 4px; }
+    .brand { font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: .02em; line-height: 1; text-transform: uppercase; font-style: italic; }
+    .brand i { font-style: normal; color: var(--state); }
+    .brand small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; font-style: normal; letter-spacing: .18em; color: var(--muted); margin-top: 4px; }
     .meta { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); text-align: right; line-height: 1.5; text-transform: uppercase; }
 
     .pager { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .pager::-webkit-scrollbar { display: none; }
-    .panel { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 16px 18px 28px; }
+    .panel { flex: 0 0 100%; scroll-snap-align: start; overflow-y: auto; padding: 18px 18px 30px; }
 
     .label { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+    .box { background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); }
 
-    .stale { display: none; margin-bottom: 14px; padding: 10px 12px; border-left: 3px solid #ffd60a; background: rgba(255,214,10,.08); font-size: 13px; color: #ffe680; }
+    .stale { display: none; margin-bottom: 14px; padding: 10px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: #fff3b0; font-size: 13px; font-weight: 600; }
     .stale.show { display: block; }
 
-    /* Hero */
-    .hero { position: relative; border-radius: 4px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+    /* ---------- The trading card ---------- */
+    .card { position: relative; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 9px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px 7px 12px; background: var(--state); color: var(--state-ink); border: 2.5px solid var(--ink); border-radius: 10px 10px 4px 4px; }
+    .ctype { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .03em; text-transform: uppercase; font-style: italic; line-height: 1; }
+    .lvl { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; display: flex; align-items: baseline; gap: 3px; }
+    .lvl b { font-family: var(--display); font-size: 30px; font-weight: 900; line-height: .8; }
+
+    .art { position: relative; margin-top: 7px; border: 2.5px solid var(--ink); border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--state) 22%, #fff); }
     .ridge { display: block; width: 100%; height: auto; }
-    .hero-body { padding: 0 18px 18px; margin-top: -34px; position: relative; }
-    .status-line { position: absolute; top: 14px; left: 16px; display: flex; align-items: center; gap: 8px; z-index: 1; }
-    .status-line .label { color: var(--text); }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--state); box-shadow: 0 0 0 4px color-mix(in srgb, var(--state) 25%, transparent); }
+    .holo { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .9;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.95) 38%, rgba(140,220,255,.7) 46%, rgba(255,160,230,.7) 54%, transparent 70%);
+      background-size: 250% 100%; animation: sheen 6s ease-in-out infinite; }
+    @keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .holo { animation: none; background-position: 40% 0; } }
+    .art-no { position: absolute; top: 8px; right: 8px; font: 700 10px var(--mono); letter-spacing: .1em; background: var(--card); border: 2px solid var(--ink); border-radius: 4px; padding: 3px 6px; }
+
+    .typeline { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; padding: 5px 10px; border: 2px solid var(--ink); border-radius: 4px; font: 700 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .rarity { letter-spacing: .15em; color: var(--line); font-size: 11px; }
+    .rarity .on { color: var(--state); -webkit-text-stroke: .6px var(--ink); }
+
     .banner {
-      font-family: var(--display); font-weight: 900; text-transform: uppercase;
-      font-size: clamp(54px, 17vw, 84px); line-height: .86; letter-spacing: .005em;
-      margin: 10px 0 0; color: var(--text);
+      font-family: var(--display); font-weight: 900; text-transform: uppercase; font-style: italic;
+      font-size: clamp(50px, 15.5vw, 78px); line-height: .86; letter-spacing: 0;
+      margin: 12px 4px 0;
     }
-    .banner .accent { color: var(--state); }
+    .banner .accent { color: var(--state); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
 
-    .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 18px; }
-    .seg { height: 6px; border-radius: 2px; background: rgba(255,255,255,.1); }
+    .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 14px 4px 0; }
+    .seg { height: 9px; border: 2px solid var(--ink); border-radius: 2px; background: var(--card); transform: skewX(-18deg); }
     .seg.on { background: var(--state); }
-    .scale-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .scale-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 4px 0; }
     .scale-labels span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
-    .scale-labels span.on { color: var(--text); font-weight: 700; }
+    .scale-labels span.on { color: var(--ink); font-weight: 700; }
 
-    .why { margin-top: 14px; padding: 14px 52px 16px 16px; border: 1px solid var(--line); border-left: 3px solid var(--state); background: var(--panel); position: relative; border-radius: 4px; }
-    .why p { margin: 8px 0 0; font-size: 17px; line-height: 1.4; font-weight: 600; }
-    .share { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .share svg { width: 16px; height: 16px; }
+    .ability { position: relative; margin-top: 12px; padding: 11px 50px 13px 12px; border: 2px solid var(--ink); border-radius: 6px; background: color-mix(in srgb, var(--state) 9%, #fff); }
+    .ability p { margin: 6px 0 0; font-size: 16.5px; line-height: 1.38; font-weight: 600; }
+    .share { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 2px 2px 0 var(--ink); }
+    .share svg { width: 15px; height: 15px; }
 
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .stat { padding: 8px 10px 9px; }
+    .stat + .stat { border-left: 2px solid var(--ink); }
+    .stat .k { font: 700 9px var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; margin-top: 3px; text-transform: uppercase; }
+    .stat .v small { font: 700 10px var(--mono); color: var(--muted); margin-left: 2px; }
+    .card-foot { display: flex; justify-content: space-between; padding: 8px 4px 1px; font: 700 9px var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 
-    .kit { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-    .kit button { border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 11px 6px; cursor: pointer; }
-    .kit button + button { border-left: 1px solid var(--line); }
-    .kit button.on { background: var(--text); color: var(--bg); }
-    .plan { margin-top: 10px; padding: 14px 16px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+    /* ---------- Daily stat ---------- */
+    .fact { display: block; width: 100%; text-align: left; margin-top: 18px; padding: 0; cursor: pointer; overflow: hidden; }
+    .fact-head { display: flex; justify-content: space-between; gap: 8px; padding: 7px 12px; background: var(--ink); color: #fff; font: 700 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .fact-head span { color: #aeb8c3; white-space: nowrap; }
+    .fact-text { display: block; padding: 11px 12px 13px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .fact:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+    /* ---------- Kit + plan ---------- */
+    .kit { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border: 2.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+    .kit button { border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 12px 6px; cursor: pointer; }
+    .kit button + button { border-left: 2.5px solid var(--ink); }
+    .kit button.on { background: var(--state); color: var(--state-ink); }
+    .plan { margin-top: 12px; padding: 13px 14px 5px; }
     .plan ul { list-style: none; margin: 8px 0 0; padding: 0; }
-    .plan li { position: relative; padding: 0 0 10px 18px; font-size: 15px; line-height: 1.4; }
-    .plan li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; background: var(--state); }
-    .rule { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 11px 14px; border-radius: 4px; background: #eef2f6; color: #0a0d12; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
-    .rule b { font: 800 10px var(--mono); letter-spacing: .12em; white-space: nowrap; padding: 4px 6px; border: 1.5px solid #0a0d12; border-radius: 3px; }
+    .plan li { position: relative; padding: 0 0 10px 20px; font-size: 15px; line-height: 1.4; }
+    .plan li::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; background: var(--state); border: 2px solid var(--ink); transform: rotate(45deg); }
+    .rule { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 11px 14px; border: 2.5px solid var(--ink); border-radius: 10px; font-size: 12.5px; font-weight: 600; line-height: 1.35;
+      background: #ffd60a; box-shadow: 4px 4px 0 var(--ink); }
+    .rule b { font: 800 10px var(--mono); letter-spacing: .12em; white-space: nowrap; padding: 4px 6px; background: var(--ink); color: #ffd60a; border-radius: 3px; }
 
-    .hazards { margin-top: 14px; border-top: 1px solid var(--line); }
-    .hz { display: flex; gap: 14px; align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--line); }
-    .hz .n { font-family: var(--mono); font-size: 11px; color: var(--state); font-weight: 700; }
-    .hz .t { font-size: 15px; font-weight: 600; }
+    .hazards { margin-top: 18px; display: grid; gap: 8px; }
+    .hazards:empty { display: none; }
+    .hz { display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; }
+    .hz .n { flex: none; width: 26px; height: 26px; display: grid; place-items: center; font: 700 11px var(--mono); background: var(--state); color: var(--state-ink); border: 2px solid var(--ink); border-radius: 50%; }
+    .hz .t { font-size: 14.5px; font-weight: 600; }
 
     .foot { margin-top: 18px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
-    .foot a { color: var(--text); }
+    .foot a { color: var(--ink); }
 
-    /* Weather */
-    h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 44px; line-height: .9; margin: 4px 0 16px; }
-    .board { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); margin-bottom: 14px; }
-    .board .label { padding: 12px 14px 0; display: block; }
+    /* ---------- Weather ---------- */
+    h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-style: italic; font-size: 46px; line-height: .88; margin: 2px 0 16px; }
+    h2 i { font-style: italic; color: var(--state); -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; }
+    .board { margin-bottom: 16px; overflow: hidden; }
+    .board .label { padding: 9px 14px; display: block; border-bottom: 2.5px solid var(--ink); background: color-mix(in srgb, var(--state) 14%, #fff); color: var(--ink); }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .cell { padding: 12px 14px 14px; border-top: 1px solid var(--line); }
-    .cell:nth-child(odd) { border-right: 1px solid var(--line); }
+    .cell { padding: 12px 14px 14px; border-top: 2px solid var(--line); }
+    .cell:nth-child(odd) { border-right: 2px solid var(--line); }
     .grid.first .cell:nth-child(-n+2) { border-top: 0; }
-    .cell .v { font-family: var(--display); font-weight: 800; font-size: 38px; line-height: 1; }
-    .cell .v small { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+    .cell .v { font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; }
+    .cell .v small { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 3px; }
     .cell .l { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
-    .days { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 10px; }
-    .day { padding: 12px 10px 14px; text-align: left; }
-    .day + .day { border-left: 1px solid var(--line); }
-    .day .d { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); }
-    .day .s { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.1; }
+    .days { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2.5px solid var(--ink); }
+    .day { padding: 12px 10px 14px; }
+    .day + .day { border-left: 2px solid var(--line); }
+    .day .d { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+    .day .s { font-family: var(--display); font-weight: 900; font-size: 32px; line-height: 1.1; }
     .day .s small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
     .day .x { font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.6; }
     .muted { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-    .muted a { color: var(--text); }
+    .muted a { color: var(--ink); }
 
-    /* Haiku as a lift ticket */
-    .ticket { position: relative; margin-top: 6px; border-radius: 10px; background: #f3f0e8; color: #111; overflow: hidden; }
-    .ticket::before, .ticket::after { content: ""; position: absolute; top: 96px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); }
-    .ticket::before { left: -11px; } .ticket::after { right: -11px; }
-    .t-top { padding: 16px 18px 18px; border-bottom: 2px dashed rgba(0,0,0,.25); background: var(--state); color: #0a0d12; }
-    .t-top .label { color: rgba(0,0,0,.6); }
-    .t-top .title { font-family: var(--display); font-weight: 900; font-size: 34px; text-transform: uppercase; line-height: .95; margin-top: 4px; }
+    /* ---------- Haiku as a lift ticket ---------- */
+    .ticket { position: relative; margin-top: 6px; border-radius: 14px; overflow: hidden; }
+    .ticket::before, .ticket::after { content: ""; position: absolute; top: 92px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--ink); }
+    .ticket::before { left: -14px; } .ticket::after { right: -14px; }
+    .t-top { padding: 16px 18px 18px; border-bottom: 2.5px dashed var(--ink); background: var(--state); color: var(--state-ink); }
+    .t-top .label { color: inherit; opacity: .75; }
+    .t-top .title { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 34px; text-transform: uppercase; line-height: .95; margin-top: 4px; }
     .t-body { padding: 22px 18px 18px; }
-    .haiku { font-family: var(--body); font-size: 21px; font-weight: 600; line-height: 1.55; white-space: pre-line; margin: 0; }
-    .t-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: rgba(0,0,0,.55); }
-    .barcode { height: 34px; width: 120px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px); }
-    .haiku-photo { max-width: 100%; border-radius: 6px; margin-top: 16px; }
+    .haiku { font-size: 21px; font-weight: 600; line-height: 1.55; white-space: pre-line; margin: 0; }
+    .t-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+    .barcode { height: 34px; width: 120px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
+    .haiku-photo { max-width: 100%; border-radius: 6px; margin-top: 16px; border: 2px solid var(--ink); }
 
-    nav { display: flex; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--bg); }
+    nav { display: flex; padding: 0 0 env(safe-area-inset-bottom); border-top: 3px solid var(--ink); background: var(--card); }
     nav button {
       flex: 1; border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .14em;
-      padding: 14px 4px 13px; border-top: 2px solid transparent; margin-top: -1px;
+      padding: 13px 4px 14px; border-bottom: 4px solid transparent;
     }
-    nav button.on { color: var(--text); border-top-color: var(--state); }
+    nav button.on { color: var(--ink); border-bottom-color: var(--state); }
 
-    .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--text); color: var(--bg);
-      padding: 8px 14px; border-radius: 4px; font: 600 12px var(--mono); opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--ink); color: #fff;
+      padding: 8px 14px; border-radius: 6px; font: 600 12px var(--mono); opacity: 0; transition: opacity .2s; pointer-events: none; }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 <div class="app" id="app" data-state="LOADING">
   <header>
-    <div class="brand">SafeGlance<small>NISEKO · AVALANCHE</small></div>
+    <div class="brand">Safe<i>Glance</i><small>NISEKO · AVALANCHE</small></div>
     <div class="meta" id="meta">Loading…</div>
   </header>
 
   <main class="pager" id="pager">
     <section class="panel" id="p-avalanche" aria-label="Avalanche status">
       <div class="stale" id="stale"></div>
-      <div class="hero">
-        <svg class="ridge" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="var(--state)" stop-opacity=".55"/>
-              <stop offset="1" stop-color="var(--state)" stop-opacity="0"/>
-            </linearGradient>
-            <pattern id="contours" width="400" height="170" patternUnits="userSpaceOnUse">
-              <g fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1">
-                <path d="M-10 40 C60 20 120 60 200 34 S330 10 410 30"/><path d="M-10 58 C60 38 130 78 205 52 S330 28 410 48"/>
-                <path d="M-10 76 C70 56 135 96 210 70 S335 46 410 66"/><path d="M-10 94 C70 74 140 114 215 88 S340 64 410 84"/>
-              </g>
-            </pattern>
-          </defs>
-          <rect width="400" height="170" fill="url(#sky)"/>
-          <rect width="400" height="170" fill="url(#contours)"/>
-          <path d="M0 150 L52 112 L78 122 L118 84 L150 102 L196 46 L228 70 L252 58 L300 104 L330 92 L400 132 L400 170 L0 170 Z" fill="#1b2430"/>
-          <path d="M196 46 L212 58 L204 62 L222 66 L228 70 L252 58 L262 70 L250 72 L238 80 L226 76 L214 80 L204 70 L190 72 L182 64 Z" fill="#eef2f6" opacity=".9"/>
-          <path d="M0 150 L52 112 L78 122 L118 84 L150 102 L196 46 L228 70 L252 58 L300 104 L330 92 L400 132" fill="none" stroke="var(--state)" stroke-width="2"/>
-          <path d="M0 170 L0 158 L60 140 L120 150 L190 128 L260 146 L330 132 L400 150 L400 170 Z" fill="var(--panel)"/>
-        </svg>
-        <div class="status-line"><span class="dot"></span><span class="label" id="stateTag">Checking</span></div>
-        <div class="hero-body">
-          <h1 class="banner" id="banner">Checking…</h1>
-          <div class="scale" id="scale"><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
-          <div class="scale-labels" id="scaleLabels"><span>Gates open</span><span>Groomers</span><span>Wind slab</span><span>High risk</span></div>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="ctype" id="stateTag">Checking</span>
+          <span class="lvl">RISK <b id="lvl">–</b>/4</span>
         </div>
-      </div>
+        <div class="art">
+          <svg class="ridge" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="rgba(17,20,24,.12)" stroke-width="1.2">
+              <path d="M-10 30 C60 10 120 50 200 24 S330 0 410 20"/><path d="M-10 48 C60 28 130 68 205 42 S330 18 410 38"/>
+              <path d="M-10 66 C70 46 135 86 210 60 S335 36 410 56"/>
+            </g>
+            <path d="M0 130 L52 92 L78 102 L118 64 L150 82 L196 26 L228 50 L252 38 L300 84 L330 72 L400 112 L400 150 L0 150 Z" fill="var(--state)"/>
+            <path d="M196 26 L212 38 L204 42 L222 46 L228 50 L252 38 L262 50 L250 52 L238 60 L226 56 L214 60 L204 50 L190 52 L182 44 Z" fill="#fff"/>
+            <path d="M0 130 L52 92 L78 102 L118 64 L150 82 L196 26 L228 50 L252 38 L300 84 L330 72 L400 112" fill="none" stroke="#111418" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M0 150 L0 136 L60 120 L120 130 L190 108 L260 126 L330 112 L400 130 L400 150 Z" fill="#fff" stroke="#111418" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <div class="holo"></div>
+          <span class="art-no" id="artNo">No.–</span>
+        </div>
+        <div class="typeline"><span id="typeline">Avalanche · Niseko</span><span class="rarity" id="rarity"><span>◆</span><span>◆</span><span>◆</span><span>◆</span></span></div>
+        <h1 class="banner" id="banner">Checking…</h1>
+        <div class="scale" id="scale"><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
+        <div class="scale-labels" id="scaleLabels"><span>Gates open</span><span>Groomers</span><span>Wind slab</span><span>High risk</span></div>
+        <div class="ability">
+          <span class="label">Why today</span>
+          <p id="why">Loading today's bulletin…</p>
+          <button class="share" id="share" aria-label="Share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          </button>
+        </div>
+        <div class="stats" id="cardStats"></div>
+        <div class="card-foot"><span>SafeGlance · Niseko 26/27</span><span id="cardDate"></span></div>
+      </article>
 
-      <div class="why">
-        <span class="label">Why today</span>
-        <p id="why">Loading today's bulletin…</p>
-        <button class="share" id="share" aria-label="Share">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#eef2f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-        </button>
-      </div>
-
+      <button class="fact box" id="fact" aria-label="Next safety stat">
+        <span class="fact-head"><b>Why stay inbounds</b><span id="factCount"></span></span>
+        <span class="fact-text" id="factText"></span>
+      </button>
 
       <div class="kit" role="tablist" aria-label="Your avalanche kit">
         <button data-kit="none" class="on">No avalanche kit</button>
         <button data-kit="full">Full kit + trained</button>
       </div>
-      <div class="plan">
+      <div class="plan box">
         <span class="label" id="planLabel">Your plan today</span>
         <ul id="plan"></ul>
       </div>
@@ -217,13 +254,13 @@
     </section>
 
     <section class="panel" id="p-weather" aria-label="Snow and weather">
-      <h2>Snow &amp;<br>Weather</h2>
-      <div class="board">
+      <h2>Snow &amp;<br><i>Weather</i></h2>
+      <div class="board box">
         <span class="label">Now · 1,000m</span>
         <div class="grid first" id="now"><div class="cell muted">Loading forecast…</div></div>
         <div class="days" id="days"></div>
       </div>
-      <div class="board">
+      <div class="board box">
         <span class="label">This morning's bulletin</span>
         <div class="grid first" id="bulletinStats"></div>
       </div>
@@ -231,8 +268,8 @@
     </section>
 
     <section class="panel" id="p-haiku" aria-label="Daily haiku">
-      <h2>Daily<br>Haiku</h2>
-      <div class="ticket">
+      <h2>Daily<br><i>Haiku</i></h2>
+      <div class="ticket box">
         <div class="t-top">
           <span class="label">Day pass · Niseko</span>
           <div class="title" id="haikuTitle">Today's haiku</div>
@@ -257,10 +294,10 @@
 <script>
 const STATES = ["GATES_OPEN", "GROOMERS_ONLY", "WIND_SLAB_ALERT", "HIGH_RISK_STAY_OUT"];
 const STATE_LABEL = {
-  HIGH_RISK_STAY_OUT: "Status 4/4 · High risk",
-  WIND_SLAB_ALERT: "Status 3/4 · Wind slab alert",
-  GROOMERS_ONLY: "Status 2/4 · Groomers only",
-  GATES_OPEN: "Status 1/4 · Gates open",
+  HIGH_RISK_STAY_OUT: "High risk",
+  WIND_SLAB_ALERT: "Wind slab",
+  GROOMERS_ONLY: "Groomers only",
+  GATES_OPEN: "Gates open",
 };
 const PREVIEW_BANNER = {
   HIGH_RISK_STAY_OUT: "STAY ON THE GROOMERS",
@@ -286,6 +323,44 @@ function bannerHTML(text) {
   return `${esc(words.join(" "))} <span class="accent">${esc(last)}</span>`;
 }
 
+
+/* ---------- Daily stat: one per day (JST), tap for the next ---------- */
+const SAFETY_FACTS = [
+  "79% of Hokkaido's backcountry rescues start right off a ski lift (340 of 429 callouts over 10 winters).",
+  "Foreign skiers hit 51 lift-access rescue callouts (71 people) in the 2024–25 winter alone.",
+  "On average, ~32 foreign skiers need lift-access rescue per winter in Hokkaido—60% more than Japanese skiers.",
+  "Getting lost is the #1 reason for lift-access rescues, causing up to 58% of callouts.",
+  "About 1 in 4 lift-access rescues (24%) involves multiple people in the same group getting stuck.",
+  "Roughly 85% of Hokkaido's lift-access rescue callouts involve foreign visitors.",
+  "Over the last decade, 451 people needed rescuing after leaving from a ski lift, versus 118 in remote backcountry.",
+  "Foreigners make up about 22% of deaths or missing cases in non-lift Hokkaido backcountry rescues.",
+  "About 94.5% of Japan's avalanche deaths happen outside open resort boundaries.",
+  "Since 1997, Japan has recorded zero avalanche deaths on an open, groomed resort run.",
+  "Of the 15 in-bounds avalanche deaths in 30 years, nearly all involved ducking into closed, roped-off areas.",
+  "February is Japan's deadliest month for avalanches.",
+  "Japan averages ~7 to 9 avalanche deaths per winter season overall.",
+  "Hokkaido alone accounts for 16% of all avalanche fatalities in Japan.",
+  "In fatal recreational avalanches, 64% of victims die from suffocation under the snow.",
+  "Even partial burial is deadly—about half of partially buried victims in fatal accidents still suffocate.",
+  "When solo skiers are excluded, 70% of fatal avalanches sweep away more than one person.",
+  "Across 30 winters of fatal avalanches in Japan, 48% of people caught died and 24% were injured.",
+  "Men make up 89% of recreational avalanche fatalities in Japan.",
+  "Niseko's Gate 10 (Anbetsu Valley) is closed for the 2026–27 season following a fatal accident there last winter.",
+  "Haru no Taki and Yunosawa are strictly off-limits year-round because multiple fatal accidents happened there.",
+  "An avalanche rescue occurred at Niseko's Mikaeri area on December 20, 2026, even after bulletins warned of high risk.",
+  "Most Niseko avalanche accidents happen during or right after snowstorms on wind-loaded slopes.",
+  "Fresh wind slabs in Niseko can fracture 80cm to 120cm deep with just a slight trigger from a skier.",
+  "Following someone else's ski tracks outside Niseko's gates can lead straight into cliffs, waterfalls, or gullies.",
+  "Even if avalanche risk is low, early-season off-piste hides stumps, rocks, bamboo, and thorny bushes.",
+  "Steep ridges above 800m in Niseko build fragile snow overhangs (cornices) that crack without warning.",
+];
+let factIdx = Math.floor((Date.now() + 9 * 3600e3) / 86400000) % SAFETY_FACTS.length;
+function renderFact() {
+  $("factText").textContent = SAFETY_FACTS[factIdx];
+  $("factCount").textContent = `${factIdx + 1}/${SAFETY_FACTS.length} · Tap for next`;
+}
+$("fact").addEventListener("click", () => { factIdx = (factIdx + 1) % SAFETY_FACTS.length; renderFact(); });
+renderFact();
 
 /* ---------- Plan by kit: same message every day, tuned to the state ---------- */
 const NOKIT = "Gates are not an option today without kit and training.";
@@ -327,7 +402,7 @@ async function loadStatus() {
   // ?preview=GATES_OPEN etc. shows each state's look without changing data.
   const preview = new URLSearchParams(location.search).get("preview");
   if (preview && STATE_LABEL[preview]) {
-    s = { ...s, action_state: preview, banner: PREVIEW_BANNER[preview], why_today: PREVIEW_WHY[preview],
+    s = { ...s, action_state: preview, gates_status: preview === "GATES_OPEN" ? "OPEN" : "CLOSED", banner: PREVIEW_BANNER[preview], why_today: PREVIEW_WHY[preview],
       hazards: s.hazards?.length ? s.hazards : [{ label: "Fragile cornices above 800m" }, { label: "Wind slabs on leeward slopes" }] };
   }
   const state = s.action_state;
@@ -338,6 +413,19 @@ async function loadStatus() {
   renderPlan();
   $("app").dataset.state = state;
   $("stateTag").textContent = STATE_LABEL[state] || state;
+  $("lvl").textContent = idx >= 0 ? idx + 1 : "–";
+  [...$("rarity").children].forEach((el, i) => el.classList.toggle("on", i <= idx));
+  const num = s.bulletin.number;
+  $("artNo").textContent = num != null ? `No.${String(num).padStart(3, "0")}` : "No.–";
+  $("typeline").textContent = `Avalanche · Bulletin ${s.bulletin.date ? s.bulletin.date.slice(8) + "." + s.bulletin.date.slice(5, 7) : ""}`;
+  $("cardDate").textContent = s.bulletin.date ? s.bulletin.date.replaceAll("-", ".") : "";
+  const c = s.conditions || {};
+  const gates = (s.gates_status || "CLOSED").toUpperCase();
+  const stat = (k, v, u) => `<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}${u ? `<small>${u}</small>` : ""}</div></div>`;
+  $("cardStats").innerHTML =
+    stat("Gates", gates === "OPEN" ? "Open" : gates === "PARTIAL" ? "Some" : "Closed") +
+    stat("Top wind", c.mountain_wind_ms != null ? fmt(c.mountain_wind_ms) : "–", c.mountain_wind_ms != null ? "m/s" : "") +
+    stat("New snow", c.new_snow_cm != null ? fmt(c.new_snow_cm) : "–", c.new_snow_cm != null ? "cm" : "");
   $("banner").innerHTML = bannerHTML(s.banner);
   $("why").textContent = s.why_today || s.exit_ramp || "";
   $("bulletinLink").href = s.bulletin.url;
