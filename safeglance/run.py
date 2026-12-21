@@ -136,7 +136,7 @@ def send_push(payload: dict) -> None:
         return
     number = payload["bulletin"]["number"]
     title = f"Niseko #{number}: {payload['banner']}" if number else payload["banner"]
-    body = payload["why_today"]
+    body = payload["why_today"] + "\n\nNo avalanche kit = no gates. Rescue starts at ¥100,000."
     if payload.get("hazards"):
         body += "\n\n" + " · ".join(h["label"] for h in payload["hazards"])
     req = urllib.request.Request(

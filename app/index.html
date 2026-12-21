@@ -84,6 +84,18 @@
     .share { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
     .share svg { width: 16px; height: 16px; }
 
+
+    .kit { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .kit button { border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 11px 6px; cursor: pointer; }
+    .kit button + button { border-left: 1px solid var(--line); }
+    .kit button.on { background: var(--text); color: var(--bg); }
+    .plan { margin-top: 10px; padding: 14px 16px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+    .plan ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .plan li { position: relative; padding: 0 0 10px 18px; font-size: 15px; line-height: 1.4; }
+    .plan li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; background: var(--state); }
+    .rule { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 11px 14px; border-radius: 4px; background: #eef2f6; color: #0a0d12; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+    .rule b { font: 800 10px var(--mono); letter-spacing: .12em; white-space: nowrap; padding: 4px 6px; border: 1.5px solid #0a0d12; border-radius: 3px; }
+
     .hazards { margin-top: 14px; border-top: 1px solid var(--line); }
     .hz { display: flex; gap: 14px; align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--line); }
     .hz .n { font-family: var(--mono); font-size: 11px; color: var(--state); font-weight: 700; }
@@ -185,6 +197,17 @@
         </button>
       </div>
 
+
+      <div class="kit" role="tablist" aria-label="Your avalanche kit">
+        <button data-kit="none" class="on">No avalanche kit</button>
+        <button data-kit="full">Full kit + trained</button>
+      </div>
+      <div class="plan">
+        <span class="label" id="planLabel">Your plan today</span>
+        <ul id="plan"></ul>
+      </div>
+      <div class="rule"><b>GATE RULE</b><span>Gates are only for riders with a helmet, beacon, shovel, probe, training and a partner. Rescue starts at ¥100,000.</span></div>
+
       <div class="hazards" id="hazards"></div>
 
       <p class="foot">
@@ -263,6 +286,34 @@ function bannerHTML(text) {
   return `${esc(words.join(" "))} <span class="accent">${esc(last)}</span>`;
 }
 
+
+/* ---------- Plan by kit: same message every day, tuned to the state ---------- */
+const NOKIT = "Gates are not an option today without kit and training.";
+const PLAN = {
+  none: {
+    HIGH_RISK_STAY_OUT: ["Stick to groomed runs today.", "Skip in-bounds trees on anything steep.", NOKIT],
+    WIND_SLAB_ALERT: ["Best bet: Strawberry and Blueberry Fields at Hanazono, sheltered low-angle trees inside the boundary.", "Avoid ridgelines and exposed upper runs while the wind blows.", NOKIT],
+    GROOMERS_ONLY: ["Groomers are the call. Off-piste cover is still too thin.", "In-bounds trees can hide stumps and rocks, so go slowly if you try them.", NOKIT],
+    GATES_OPEN: ["Best powder for you: Strawberry and Blueberry Fields at Hanazono, inside the boundary with patrol.", "Mizuno no Sawa at Niseko Village, if patrol opens it today.", NOKIT],
+  },
+  full: {
+    HIGH_RISK_STAY_OUT: ["Don't go out the gates today, even if one is open.", "Ride in-bounds trees instead."],
+    WIND_SLAB_ALERT: ["Avoid the summit gates and any wind-loaded or leeward slope.", "Stay well back from ridgelines and cornices.", "Not sure? Book a local guide or stay in-bounds."],
+    GROOMERS_ONLY: ["Gates are closed or not worth it: too little snow over rocks and bush.", "Ride in-bounds today."],
+    GATES_OPEN: ["Gates may be open. Read the full bulletin before you go.", "Helmet, beacon, shovel, probe, and a partner who knows how to use them.", "First time out the gates? Hire a local guide."],
+  },
+};
+let currentState = null;
+let kit = localStorage.getItem("sg-kit") === "full" ? "full" : "none";
+function renderPlan() {
+  document.querySelectorAll(".kit button").forEach(b => b.classList.toggle("on", b.dataset.kit === kit));
+  const items = (PLAN[kit] || {})[currentState] || [];
+  $("plan").innerHTML = items.map(t => `<li>${esc(t)}</li>`).join("");
+}
+document.querySelectorAll(".kit button").forEach(b => b.addEventListener("click", () => {
+  kit = b.dataset.kit; localStorage.setItem("sg-kit", kit); renderPlan();
+}));
+
 /* ---------- Panel 1: avalanche ---------- */
 async function loadStatus() {
   let s;
@@ -281,6 +332,10 @@ async function loadStatus() {
   }
   const state = s.action_state;
   const idx = STATES.indexOf(state);
+  currentState = state;
+  const kitParam = new URLSearchParams(location.search).get("kit");
+  if (kitParam === "full" || kitParam === "none") kit = kitParam;
+  renderPlan();
   $("app").dataset.state = state;
   $("stateTag").textContent = STATE_LABEL[state] || state;
   $("banner").innerHTML = bannerHTML(s.banner);
