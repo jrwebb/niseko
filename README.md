@@ -30,7 +30,7 @@ A lightweight web app and push-notification system that checks the official Nise
 
 ---
 
-## SafeGlance (new app, `app/`)
+## Yukiku (new app, `app/`; code module still named `safeglance`)
 
 A three-panel web app (avalanche status, snow and weather, haiku) at `/app/`.
 

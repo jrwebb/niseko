@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="SafeGlance" />
+  <meta name="apple-mobile-web-app-title" content="Yukiku" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="../data/images/icon.png" />
-  <title>SafeGlance Niseko</title>
+  <title>Yukiku · Niseko</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -114,11 +114,12 @@
     .fact:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 
     /* ---------- Kit + plan ---------- */
-    .kit { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border: 2.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
-    .kit button { border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 12px 6px; cursor: pointer; }
+    .kitbox { margin-top: 18px; overflow: hidden; }
+    .kit { display: grid; grid-template-columns: 1fr 1fr; }
+    .kit button { border: 0; border-bottom: 2.5px solid var(--ink); background: #e8e1d3; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 13px 6px 11px; cursor: pointer; }
     .kit button + button { border-left: 2.5px solid var(--ink); }
-    .kit button.on { background: var(--state); color: var(--state-ink); }
-    .plan { margin-top: 12px; padding: 13px 14px 5px; }
+    .kit button.on { background: var(--card); color: var(--ink); border-bottom-color: transparent; box-shadow: inset 0 6px 0 var(--state); }
+    .plan { padding: 6px 14px 5px; }
     .plan ul { list-style: none; margin: 8px 0 0; padding: 0; }
     .plan li { position: relative; padding: 0 0 10px 20px; font-size: 15px; line-height: 1.4; }
     .plan li::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; background: var(--state); border: 2px solid var(--ink); transform: rotate(45deg); }
@@ -173,7 +174,7 @@
     nav { display: flex; padding: 0 0 env(safe-area-inset-bottom); border-top: 3px solid var(--ink); background: var(--card); }
     nav button {
       flex: 1; border: 0; background: transparent; color: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .14em;
-      padding: 13px 4px 14px; border-bottom: 4px solid transparent;
+      padding: 13px 2px 14px; border-bottom: 4px solid transparent; letter-spacing: .08em;
     }
     nav button.on { color: var(--ink); border-bottom-color: var(--state); }
 
@@ -185,7 +186,7 @@
 <body>
 <div class="app" id="app" data-state="LOADING">
   <header>
-    <div class="brand">Safe<i>Glance</i><small>NISEKO · AVALANCHE</small></div>
+    <div class="brand">Yuki<i>ku</i><small>NISEKO · SNOW &amp; VERSE</small></div>
     <div class="meta" id="meta">Loading…</div>
   </header>
 
@@ -242,22 +243,24 @@
           <p id="why">Loading today's bulletin…</p>
         </div>
         <div class="stats" id="cardStats"></div>
-        <div class="card-foot"><span>SafeGlance · Niseko 26/27</span><span id="cardDate"></span></div>
+        <div class="card-foot"><span>Yukiku · Niseko 26/27</span><span id="cardDate"></span></div>
       </article>
 
+
+      <div class="kitbox box">
+        <div class="kit" role="tablist" aria-label="Your avalanche kit">
+          <button data-kit="none" class="on" role="tab">No avalanche kit</button>
+          <button data-kit="full" role="tab">Full kit + trained</button>
+        </div>
+        <div class="plan" role="tabpanel">
+          <span class="label" id="planLabel">Your plan today</span>
+          <ul id="plan"></ul>
+        </div>
+      </div>
       <button class="fact box" id="fact" aria-label="Next safety stat">
         <span class="fact-head"><b>Fact of the day</b><span id="factCount"></span></span>
         <span class="fact-text" id="factText"></span>
       </button>
-
-      <div class="kit" role="tablist" aria-label="Your avalanche kit">
-        <button data-kit="none" class="on">No avalanche kit</button>
-        <button data-kit="full">Full kit + trained</button>
-      </div>
-      <div class="plan box">
-        <span class="label" id="planLabel">Your plan today</span>
-        <ul id="plan"></ul>
-      </div>
       <div class="rule"><b>GATE RULE</b><span>Gates are only for riders with a helmet, beacon, shovel, probe, training and a partner. Rescue starts at ¥100,000.</span></div>
 
       <div class="hazards" id="hazards"></div>
@@ -283,11 +286,10 @@
     </section>
 
     <section class="panel" id="p-haiku" aria-label="Daily haiku">
-      <h2>Daily<br><i>Haiku</i></h2>
       <div class="ticket box">
         <div class="t-top">
           <span class="label">Day pass · Niseko</span>
-          <div class="title" id="haikuTitle">Today's haiku</div>
+          <div class="title" id="haikuTitle">Today's Haiku</div>
         </div>
         <div class="t-body">
           <p class="haiku" id="haiku">…</p>
@@ -302,7 +304,7 @@
   <nav id="nav">
     <button data-i="0" class="on">AVALANCHE</button>
     <button data-i="1">WEATHER</button>
-    <button data-i="2">HAIKU</button>
+    <button data-i="2">TODAY'S HAIKU</button>
   </nav>
 </div>
 <div class="toast" id="toast">Copied</div>
@@ -453,6 +455,15 @@ function renderFact() {
 $("fact").addEventListener("click", () => { factIdx = (factIdx + 1) % SAFETY_FACTS.length; renderFact(); });
 renderFact();
 
+// Shrink the banner until it fits on one line on narrow phones.
+function fitBanner() {
+  const b = $("banner"); b.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(b).fontSize);
+  while (b.scrollWidth > b.clientWidth && size > 18) { size -= 1; b.style.fontSize = size + "px"; }
+}
+addEventListener("resize", fitBanner);
+document.fonts?.ready.then(fitBanner);
+
 /* ---------- Plan by kit: same message every day, tuned to the state ---------- */
 const NOKIT = "Gates are not an option today without kit and training.";
 const PLAN = {
@@ -519,6 +530,7 @@ async function loadStatus() {
     stat("Top wind", c.mountain_wind_ms != null ? fmt(c.mountain_wind_ms) : "–", c.mountain_wind_ms != null ? "m/s" : "") +
     stat("New snow", c.new_snow_cm != null ? fmt(c.new_snow_cm) : "–", c.new_snow_cm != null ? "cm" : "");
   $("banner").innerHTML = bannerHTML(s.banner);
+  fitBanner();
   $("why").textContent = s.why_today || s.exit_ramp || "";
   $("bulletinLink").href = s.bulletin.url;
 
@@ -526,11 +538,11 @@ async function loadStatus() {
     `<div class="hz"><span class="n">0${i + 1}</span><span class="t">${esc(h.label)}</span></div>`).join("");
 
   const pub = new Date(s.bulletin.published_at);
-  const when = pub.toLocaleString("en-GB", { timeZone: "Asia/Tokyo", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const when = pub.toLocaleString("en-GB", { timeZone: "Asia/Tokyo", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   $("meta").innerHTML = `Bulletin No.${esc(s.bulletin.number ?? "?")}<br>${esc(when)} JST`;
 
   if (s.bulletin.date !== todayJST()) {
-    $("meta").innerHTML = `No.${esc(s.bulletin.number ?? "?")} · ${esc(when)}<br><b class="next">Next due 07:30–08:30 JST</b>`;
+    $("meta").innerHTML = `No.${esc(s.bulletin.number ?? "?")} · ${esc(when)}<br><b class="next">Next 07:30–08:30 JST</b>`;
   }
   return s;
 }
@@ -594,11 +606,11 @@ async function loadHaiku() {
     } else if (n.haikus && n.haikus.length) {
       const dayIndex = Math.floor(new Date(today + "T00:00:00Z").getTime() / 86400000);
       const h = n.haikus[Math.abs(dayIndex) % n.haikus.length];
-      title = n.default_title; lines = h.lines; image = h.image;
+      title = "Today's Haiku"; lines = h.lines; image = h.image;
     } else {
-      title = n.default_title; lines = [n.default_message || ""];
+      title = "Today's Haiku"; lines = [n.default_message || ""];
     }
-    $("haikuTitle").textContent = title || "Today's haiku";
+    $("haikuTitle").textContent = title || "Today's Haiku";
     $("haiku").textContent = (lines || []).join("\n");
     if (image) { $("haikuPhoto").src = `../${image}`; $("haikuPhoto").hidden = false; }
   } catch (e) {
