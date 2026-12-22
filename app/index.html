@@ -125,7 +125,7 @@
       background: #ffd60a; box-shadow: 4px 4px 0 var(--ink); }
     .rule b { font: 800 10px var(--mono); letter-spacing: .12em; white-space: nowrap; padding: 4px 6px; background: var(--ink); color: #ffd60a; border-radius: 3px; }
 
-    .hazards { margin-top: 18px; display: grid; gap: 8px; }
+    .hazards { margin-top: 16px; display: grid; gap: 8px; }
     .hazards:empty { display: none; }
     .hz { display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; }
     .hz .n { flex: none; width: 26px; height: 26px; display: grid; place-items: center; font: 700 11px var(--mono); background: var(--state); color: var(--state-ink); border: 2px solid var(--ink); border-radius: 50%; }
@@ -242,6 +242,7 @@
         <div class="stats" id="cardStats"></div>
         <div class="card-foot"><span>Yukiku · Niseko 26/27</span><span id="cardDate"></span></div>
       </article>
+      <div class="hazards" id="hazards"></div>
 
 
       <div class="kitbox box">
@@ -260,7 +261,6 @@
       </button>
       <div class="rule"><b>GATE RULE</b><span>Gates are only for riders with a helmet, beacon, shovel, probe, training and a partner. Rescue starts at ¥100,000.</span></div>
 
-      <div class="hazards" id="hazards"></div>
 
       <p class="foot">
         Simplified from the <a id="bulletinLink" href="https://niseko.nadare.info/" target="_blank" rel="noopener">Niseko Avalanche Institute bulletin</a>.
