@@ -67,8 +67,6 @@
     .card { position: relative; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 9px; }
     .card-top { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px 7px 12px; background: var(--state); color: var(--state-ink); border: 2.5px solid var(--ink); border-radius: 10px 10px 4px 4px; }
     .ctype { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .03em; text-transform: uppercase; line-height: 1; }
-    .lvl { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; display: flex; align-items: baseline; gap: 3px; }
-    .lvl b { font-family: var(--display); font-size: 30px; font-weight: 900; line-height: .8; }
 
     .art { position: relative; margin-top: 7px; border: 2.5px solid var(--ink); border-radius: 4px; overflow: hidden; background: #f6dcc2; }
     .ridge { display: block; width: 100%; height: auto; }
@@ -197,7 +195,6 @@
       <article class="card">
         <div class="card-top">
           <span class="ctype" id="stateTag">Checking</span>
-          <span class="lvl">RISK <b id="lvl">–</b>/4</span>
         </div>
         <div class="art">
           <svg class="ridge" viewBox="0 0 400 250" aria-hidden="true">
@@ -518,7 +515,6 @@ async function loadStatus() {
   // Illustrated cats live in app/cats/ for later; SVG placeholders for now.
   $("cat").innerHTML = catSVG(state);
   $("haikuCat").innerHTML = catSVG(state);
-  $("lvl").textContent = idx >= 0 ? idx + 1 : "–";
   const num = s.bulletin.number;
   $("artNo").textContent = num != null ? `No.${String(num).padStart(3, "0")}` : "No.–";
   $("cardDate").textContent = s.bulletin.date ? s.bulletin.date.replaceAll("-", ".") : "";
