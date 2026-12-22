@@ -102,7 +102,8 @@
     .stat .k { font: 700 9px var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
     .stat .v { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; margin-top: 3px; text-transform: uppercase; }
     .stat .v small { font: 700 10px var(--mono); color: var(--muted); margin-left: 2px; }
-    .card-foot { display: flex; justify-content: space-between; padding: 8px 4px 1px; font: 700 9px var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+    .card-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 0; font: 700 9px var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 
     /* ---------- Daily stat ---------- */
     .fact { display: block; width: 100%; text-align: left; margin-top: 18px; padding: 0; cursor: pointer; overflow: hidden; }
@@ -240,7 +241,7 @@
           <p id="why">Loading today's bulletin…</p>
         </div>
         <div class="stats" id="cardStats"></div>
-        <div class="card-foot"><span>Yukiku · Niseko 26/27</span><span id="cardDate"></span></div>
+        <div class="card-foot"><a id="cardLink" href="https://niseko.nadare.info/" target="_blank" rel="noopener">Official bulletin ↗</a><span id="cardDate"></span></div>
       </article>
       <div class="hazards" id="hazards"></div>
 
@@ -529,6 +530,7 @@ async function loadStatus() {
   fitBanner();
   $("why").textContent = s.why_today || s.exit_ramp || "";
   $("bulletinLink").href = s.bulletin.url;
+  $("cardLink").href = s.bulletin.url;
 
   $("hazards").innerHTML = (s.hazards || []).map((h, i) =>
     `<div class="hz"><span class="n">0${i + 1}</span><span class="t">${esc(h.label)}</span></div>`).join("");
